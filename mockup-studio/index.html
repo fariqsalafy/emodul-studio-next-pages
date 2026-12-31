@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eModul Studio — Mockup Studio Profesional</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17202b;background:#e9edf2;font-size:16px}
+button{font:inherit;cursor:pointer}button:focus-visible,[contenteditable]:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.top{height:60px;background:#102a43;color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;position:sticky;top:0;z-index:30;box-shadow:0 2px 14px #102a4333}
+.back{background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:10px;padding:9px 12px;min-height:42px}
+.brand{font-weight:800;letter-spacing:-.02em}.title{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved{color:#b7e4c7;font-size:14px;white-space:nowrap}.spacer{flex:1}.iconbtn{background:transparent;color:#fff;border:0;border-radius:9px;padding:9px 11px;min-height:42px}.iconbtn:hover{background:#ffffff1c}
+.primary{background:#0e7490;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:750;min-height:44px}.ghost{background:#fff;color:#164e63;border:1px solid #b6cbd6;border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:calc(100vh - 60px)}
+.layout.with-settings{grid-template-columns:272px minmax(0,1fr) 308px}
+.left{background:#f8fafc;border-right:1px solid #d7dee8;padding:14px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#e2e8f0;border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:11px;font-weight:750;color:#475569;min-height:46px}.tabs button.active{background:#fff;color:#0f4c5c;box-shadow:0 1px 5px #0f172a22}
+.bab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:18px 4px 8px}
+.pageitem{display:grid;grid-template-columns:34px 52px 1fr;gap:9px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #dbe3ec;border-radius:13px;padding:9px;margin:0 0 9px;min-height:66px}
+.pageitem.active{border-color:#0e7490;box-shadow:0 0 0 2px #67e8f966}.num{width:30px;height:30px;border-radius:50%;background:#e0f2fe;color:#075985;display:grid;place-items:center;font-weight:800}
+.thumb{height:42px;border-radius:7px;background:linear-gradient(180deg,#bae6fd 0 28%,#fff 29%);border:1px solid #cbd5e1;position:relative}.thumb:after{content:"";position:absolute;left:7px;right:7px;top:22px;height:3px;background:#cbd5e1;box-shadow:0 7px #e2e8f0}
+.ptitle{font-weight:700;line-height:1.25}.pmeta{font-size:13px;color:#64748b;margin-top:3px}
+.addpage{width:100%;border:1.5px dashed #7aa7ba;background:#ecfeff;color:#155e75;border-radius:12px;padding:13px;font-weight:800;min-height:50px}
+.pageactions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}.pageactions button{border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700;min-height:40px}
+.elements{display:grid;grid-template-columns:1fr 1fr;gap:10px}.elbtn{background:#fff;border:1px solid #dbe3ec;border-radius:14px;padding:14px 10px;text-align:center;font-weight:750;min-height:92px;color:#243447}.elbtn:hover{border-color:#0e7490;transform:translateY(-1px)}.elicon{font-size:27px;display:block;margin-bottom:7px}
+.hint{color:#64748b;font-size:14px;line-height:1.5}
+.canvaswrap{padding:30px 28px 90px;overflow:auto}.canvas{max-width:860px;margin:auto;background:#fff;border-radius:6px;box-shadow:0 10px 35px #33415526;padding:54px 64px 72px;min-height:980px}
+.canvas.wide{max-width:980px}.pagekicker{color:#0e7490;font-weight:800;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.element{position:relative;border:2px solid transparent;border-radius:12px;padding:10px 12px;margin:10px -12px;cursor:pointer}
+.element:hover{border-color:#bae6fd}.element.selected{border-color:#0891b2;background:#f0fdff}
+.element .tag{display:none;position:absolute;top:-13px;left:10px;background:#0e7490;color:#fff;font-size:12px;font-weight:800;border-radius:20px;padding:3px 9px;z-index:2}
+.element.selected .tag{display:block}
+.element.width-sempit{max-width:62%}.element.width-sedang{max-width:84%}.element.width-penuh{max-width:100%}
+h1{font-size:40px;line-height:1.12;letter-spacing:-.035em;margin:.2em 0}.h2{font-size:29px;line-height:1.2;letter-spacing:-.025em;margin:.25em 0}
+p{line-height:1.75;font-size:18px}.smalltext{font-size:15px}.bigtext{font-size:21px}.center{text-align:center}.highlight{background:#fef08a;border-radius:6px;padding:2px 5px}
+figure{margin:0}.ship{height:280px;border-radius:18px;background:linear-gradient(180deg,#bae6fd 0 48%,#0284c7 49% 100%);position:relative;overflow:hidden}
+.ship:before{content:"🚢";font-size:150px;position:absolute;left:50%;top:42px;transform:translateX(-50%)}
+figcaption{text-align:center;color:#64748b;margin-top:10px;font-size:14px}
+.video{height:300px;border-radius:18px;background:linear-gradient(135deg,#164e63,#0e7490);color:#fff;display:grid;place-items:center;text-align:center}.play{width:76px;height:76px;border-radius:50%;background:#fff;color:#0e7490;display:grid;place-items:center;font-size:32px;margin:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{border:1px solid #cbd5e1;padding:12px}th{background:#e0f2fe}.style-bergaris td:nth-child(even){background:#f8fafc}.style-berwarna th{background:#0e7490;color:#fff}.style-berwarna tr:nth-child(even) td{background:#ecfeff}
+.quiz{background:#f8fafc;border:1px solid #dbe3ec;border-radius:18px;padding:22px}.option{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:13px;margin:10px 0}.option.correct{border-color:#16a34a;background:#f0fdf4}.badge{margin-left:auto;color:#15803d;font-weight:800}
+.lab{background:linear-gradient(180deg,#ecfeff,#f0f9ff);border:1px solid #a5f3fc;border-radius:20px;padding:22px}.tank{height:190px;border:3px solid #67e8f9;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(180deg,transparent 22%,#7dd3fc99 23%);position:relative;margin:16px 0}.block{width:120px;height:72px;background:#b45309;border-radius:8px;color:#fff;display:grid;place-items:center;font-weight:800;position:absolute;left:50%;transform:translateX(-50%);top:28px;transition:top .3s}
+input[type=range]{width:100%;height:34px}.callout{border-radius:16px;padding:20px;background:#fef9c3;border-left:7px solid #eab308}.callout.hijau{background:#dcfce7;border-color:#22c55e}.callout.biru{background:#dbeafe;border-color:#3b82f6}.callout.merah{background:#fee2e2;border-color:#ef4444}
+hr{border:0;border-top:2px solid #cbd5e1;margin:18px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.colbox{background:#f8fafc;border:1px dashed #94a3b8;border-radius:14px;padding:18px;min-height:130px}
+.right{background:#fff;border-left:1px solid #d7dee8;padding:18px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+.right h2{font-size:20px;margin:0}.right .sub{color:#64748b;line-height:1.45}.setting{margin:20px 0}.setting label{display:block;font-weight:800;margin-bottom:9px}
+.seg{display:flex;flex-wrap:wrap;gap:7px}.seg button{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px 12px;font-weight:700;min-height:44px}.seg button.active{background:#0e7490;color:#fff;border-color:#0e7490}
+.swatches{display:flex;gap:9px}.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #94a3b8}.sw.active{box-shadow:0 0 0 3px #0891b2}
+.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font-size:24px;font-weight:800}
+.danger{width:100%;background:#fff1f2;color:#be123c;border:1px solid #fecdd3;border-radius:11px;padding:12px;font-weight:800;min-height:48px}.dup{width:100%;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:11px;padding:12px;font-weight:800;min-height:48px;margin-bottom:9px}
+.mobilebar{display:none}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#102a43;color:#fff;padding:13px 18px;border-radius:12px;transition:.25s;z-index:50;box-shadow:0 10px 30px #0004}.toast.show{transform:translateX(-50%)}
+@media(max-width:760px){
+ .top{gap:7px;padding:0 9px}.brand,.saved,.top .ghost{display:none}.title{font-size:15px}.primary{padding:9px 11px}.back{padding:8px}
+ .layout,.layout.with-settings{display:block}.left{display:none;position:fixed;inset:60px 0 64px;z-index:25;height:auto}.left.open{display:block}
+ .canvaswrap{padding:14px 10px 92px}.canvas{padding:30px 22px 52px;min-height:760px}h1{font-size:32px}.element.width-sempit,.element.width-sedang{max-width:100%}.cols{grid-template-columns:1fr}
+ .right{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:62vh;z-index:35;border-radius:22px 22px 0 0;box-shadow:0 -12px 35px #33415533}
+ .mobilebar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d7dee8;padding:9px 12px;z-index:28}.mobilebar button{min-height:50px;border-radius:12px;border:1px solid #b6cbd6;background:#fff;font-weight:850;color:#155e75}.mobilebar button:last-child{background:#0e7490;color:#fff}
+}
+</style></head><body>
+<header class="top">
+ <button class="back" onclick="toast('Kembali ke Modul Saya')">← <span class="brand">Modul Saya</span></button>
+ <div class="title">Mengapa Kapal Besi Bisa Terapung?</div><div class="saved" id="saved">✓ Tersimpan otomatis</div><div class="spacer"></div>
+ <button class="iconbtn" onclick="undo()" title="Urungkan">↩</button><button class="iconbtn" onclick="toast('Ulangi')" title="Ulangi">↪</button>
+ <button class="ghost" onclick="toast('Pratinjau tampilan siswa')">Lihat sebagai Siswa</button>
+ <button class="ghost" onclick="toast('Mode Presentasi di Kelas')">Presentasi</button>
+ <button class="primary" onclick="toast('Bagikan ke Kelas: tautan dan kode siap disalin')">Bagikan</button>
+</header>
+<main class="layout" id="layout">
+ <aside class="left" id="left">
+  <div class="tabs"><button id="tabPages" class="active" onclick="setTab('pages')">Halaman</button><button id="tabElements" onclick="setTab('elements')">Elemen</button></div>
+  <div id="pagesPanel"></div>
+  <div id="elementsPanel" hidden>
+   <p class="hint">Klik elemen untuk menyisipkannya ke halaman. Elemen selalu tersusun rapi dan aman dibuka di HP siswa.</p>
+   <div class="elements" id="elementGrid"></div>
+  </div>
+ </aside>
+ <section class="canvaswrap" onclick="if(event.target===this)selectElement(null)"><article class="canvas" id="canvas"></article></section>
+ <aside class="right" id="settings" hidden></aside>
+</main>
+<nav class="mobilebar"><button onclick="openMobile('pages')">☰ Halaman</button><button onclick="openMobile('elements')">＋ Elemen</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+let uid=100,current=0,selected=null,history=[];
+let pages=[
+ {bab:'A. Konsep',title:'Fenomena',elements:[
+  {id:1,type:'judul',text:'Mengapa kapal besi bisa terapung, tetapi paku tenggelam?',size:'judul',color:'#17202b',align:'left',width:'penuh'},
+  {id:2,type:'teks',text:'Kapal terbuat dari besi yang berat, tetapi dapat mengapung di laut. Paku besi yang jauh lebih ringan justru tenggelam. Apa yang membuat keduanya berbeda?',size:'sedang',color:'#334155',align:'left',width:'penuh'},
+  {id:3,type:'gambar',caption:'Kapal besi terapung karena bentuk lambungnya memindahkan banyak air.',width:'penuh',align:'center'},
+  {id:4,type:'kotak',title:'Pertanyaan untuk dipikirkan',text:'Menurutmu, apa yang terjadi bila lambung kapal dipenuhi air?',color:'kuning',hint:true,width:'penuh'}]},
+ {bab:'A. Konsep',title:'Gaya Apung',elements:[
+  {id:5,type:'judul',text:'Gaya apung dari air',size:'besar',color:'#17202b',align:'left',width:'penuh'},
+  {id:6,type:'teks',text:'Air memberikan gaya ke atas pada benda yang tercelup. Gaya ini disebut gaya apung. Semakin besar volume air yang dipindahkan, semakin besar gaya apungnya.',size:'sedang',color:'#334155',align:'left',width:'penuh'},
+  {id:7,type:'tabel',rows:[['Benda','Keadaan di air','Alasan'],['Kapal besi','Terapung','Lambung memindahkan banyak air'],['Paku besi','Tenggelam','Volume air yang dipindahkan kecil'],['Balok kayu','Terapung','Massa jenis lebih kecil dari air']],header:true,style:'berwarna',align:'left',width:'penuh'}]},
+ {bab:'B. Praktikum',title:'Lab Massa Jenis',elements:[
+  {id:8,type:'judul',text:'Coba sendiri: massa jenis balok',size:'besar',color:'#17202b',align:'left',width:'penuh'},
+  {id:9,type:'lab',title:'Lab Virtual Massa Jenis',density:600,hint:true,width:'penuh'},
+  {id:10,type:'soal',question:'Balok bermassa jenis 1.800 kg/m³ dimasukkan ke air. Apa yang terjadi?',options:['Terapung','Melayang','Tenggelam'],correct:2,points:10,explain:true,shuffle:false,width:'penuh'}]},
+ {bab:'C. Latihan',title:'Contoh Hitung',elements:[
+  {id:11,type:'judul',text:'Contoh menghitung gaya apung',size:'besar',color:'#17202b',align:'left',width:'penuh'},
+  {id:12,type:'teks',text:'Volume air yang dipindahkan 0,002 m³. Massa jenis air 1.000 kg/m³ dan g = 10 m/s².',size:'sedang',color:'#334155',align:'left',width:'penuh'},
+  {id:13,type:'kotak',title:'Penyelesaian',text:'Fₐ = ρ × g × V\nFₐ = 1.000 × 10 × 0,002\nFₐ = 20 N',color:'biru',hint:false,width:'sedang'}]},
+ {bab:'C. Latihan',title:'Rangkuman',elements:[
+  {id:14,type:'judul',text:'Rangkuman',size:'besar',color:'#17202b',align:'left',width:'penuh'},
+  {id:15,type:'video',caption:'Video rangkuman gaya apung (2 menit)',width:'sedang',align:'center',auto:false},
+  {id:16,type:'teks',text:'Benda terapung bila gaya apung mampu menyeimbangkan beratnya. Bentuk benda berpengaruh karena menentukan volume air yang dipindahkan.',size:'sedang',color:'#334155',align:'left',width:'penuh'}]}
+];
+const elementTypes=[['teks','¶','Teks'],['judul','H','Judul'],['gambar','🖼️','Gambar'],['video','▶️','Video'],['tabel','▦','Tabel'],['soal','✓','Soal Pilihan Ganda'],['lab','🧪','Lab Virtual'],['kotak','★','Kotak Penting'],['garis','—','Garis Pemisah'],['kolom','▥','Dua Kolom']];
+const labels={teks:'Teks',judul:'Judul',gambar:'Gambar',video:'Video',tabel:'Tabel',soal:'Soal',lab:'Lab Virtual',kotak:'Kotak Penting',garis:'Garis Pemisah',kolom:'Dua Kolom'};
+function snapshot(){history.push(JSON.stringify(pages));if(history.length>30)history.shift()}
+function saved(){$('#saved').textContent='✓ Tersimpan otomatis • baru saja'}
+function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function setTab(tab){$('#tabPages').classList.toggle('active',tab==='pages');$('#tabElements').classList.toggle('active',tab==='elements');$('#pagesPanel').hidden=tab!=='pages';$('#elementsPanel').hidden=tab!=='elements'}
+function openMobile(tab){setTab(tab);$('#left').classList.toggle('open')}
+function renderPages(){
+ let html='',lastBab='';
+ pages.forEach((p,i)=>{if(p.bab!==lastBab){html+=`<div class="bab">${p.bab}</div>`;lastBab=p.bab}
+ html+=`<button class="pageitem ${i===current?'active':''}" onclick="goPage(${i})"><span class="num">${i+1}</span><span class="thumb"></span><span><span class="ptitle">${p.title}</span><span class="pmeta" style="display:block">${p.elements.length} elemen</span></span></button>`});
+ html+=`<button class="addpage" onclick="addPage()">＋ Tambah Halaman</button>
+ <div class="pageactions"><button onclick="renamePage()">Ganti Judul</button><button onclick="duplicatePage()">Duplikat</button><button onclick="movePage(-1)">↑ Naik</button><button onclick="movePage(1)">↓ Turun</button><button onclick="deletePage()">Hapus</button></div>
+ <p class="hint">Satu halaman untuk satu ide pokok. Bila isi mulai panjang, buat halaman baru agar siswa mudah mengikuti.</p>`;
+ $('#pagesPanel').innerHTML=html;
+}
+function goPage(i){current=i;selected=null;$('#left').classList.remove('open');renderAll()}
+function addPage(){snapshot();pages.splice(current+1,0,{bab:pages[current].bab,title:'Halaman Baru',elements:[{id:++uid,type:'judul',text:'Judul halaman baru',size:'besar',color:'#17202b',align:'left',width:'penuh'},{id:++uid,type:'teks',text:'Tulis materi di sini. Klik teks ini lalu mulai menulis.',size:'sedang',color:'#334155',align:'left',width:'penuh'}]});current++;saved();renderAll();toast('Halaman baru ditambahkan')}
+function duplicatePage(){snapshot();let c=JSON.parse(JSON.stringify(pages[current]));c.title+=' (salinan)';c.elements.forEach(e=>e.id=++uid);pages.splice(current+1,0,c);current++;saved();renderAll()}
+function deletePage(){if(pages.length===1)return toast('Modul harus punya minimal satu halaman');snapshot();pages.splice(current,1);current=Math.max(0,current-1);selected=null;saved();renderAll();toast('Halaman dihapus — bisa diurungkan')}
+function movePage(d){let n=current+d;if(n<0||n>=pages.length)return;snapshot();[pages[current],pages[n]]=[pages[n],pages[current]];current=n;saved();renderAll()}
+function renamePage(){let t=prompt('Judul halaman',pages[current].title);if(t){snapshot();pages[current].title=t;saved();renderAll()}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function elementHTML(e){
+ let inner='';
+ if(e.type==='judul')inner=`<div class="${e.size==='judul'?'':'h2'}" contenteditable="true" style="color:${e.color};text-align:${e.align}" onblur="editText(${e.id},this.innerText)">${e.size==='judul'?`<h1>${esc(e.text)}</h1>`:esc(e.text)}</div>`;
+ if(e.type==='teks')inner=`<p contenteditable="true" class="${e.size==='kecil'?'smalltext':e.size==='besar'?'bigtext':''}" style="color:${e.color};text-align:${e.align};${e.bold?'font-weight:700;':''}${e.italic?'font-style:italic;':''}" onblur="editText(${e.id},this.innerText)">${e.highlight?`<span class="highlight">${esc(e.text)}</span>`:esc(e.text)}</p>`;
+ if(e.type==='gambar')inner=`<figure style="text-align:${e.align}"><div class="ship"></div><figcaption>${esc(e.caption)}</figcaption></figure>`;
+ if(e.type==='video')inner=`<figure><div class="video"><div><div class="play">▶</div><p><strong>Video pembelajaran</strong></p></div></div><figcaption>${esc(e.caption)}</figcaption></figure>`;
+ if(e.type==='tabel')inner=`<table class="style-${e.style}">${e.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<${ri===0&&e.header?'th':'td'} contenteditable="true" style="text-align:${e.align}" onblur="editCell(${e.id},${ri},${ci},this.innerText)">${esc(c)}</${ri===0&&e.header?'th':'td'}>`).join('')}</tr>`).join('')}</table>`;
+ if(e.type==='soal')inner=`<div class="quiz"><strong>Soal • ${e.points} poin</strong><p contenteditable="true" onblur="editText(${e.id},this.innerText,'question')">${esc(e.question)}</p>${e.options.map((o,i)=>`<label class="option ${i===e.correct?'correct':''}"><input type="radio" name="q${e.id}" ${i===e.correct?'checked':''} onchange="setCorrect(${e.id},${i})"> ${esc(o)} ${i===e.correct?'<span class="badge">✓ Jawaban benar</span>':''}</label>`).join('')}</div>`;
+ if(e.type==='lab'){let st=e.density<1000?'Terapung':e.density===1000?'Melayang':'Tenggelam';let top=e.density<1000?18+e.density/1000*45:e.density===1000?72:112;inner=`<div class="lab"><h3>${esc(e.title)}</h3>${e.hint?'<p class="hint">Geser pengatur massa jenis, lalu amati keadaan balok.</p>':''}<div class="tank"><div class="block" style="top:${top}px">Balok</div></div><label><strong>Massa jenis: ${e.density} kg/m³ — ${st}</strong></label><input type="range" min="400" max="2000" step="20" value="${e.density}" oninput="setDensity(${e.id},this.value)"></div>`}
+ if(e.type==='kotak')inner=`<div class="callout ${e.color}"><strong>${esc(e.title)}</strong><p contenteditable="true" style="white-space:pre-line" onblur="editText(${e.id},this.innerText)">${esc(e.text)}</p>${e.hint?'<small>Petunjuk guru: minta siswa berdiskusi berpasangan.</small>':''}</div>`;
+ if(e.type==='garis')inner='<hr>';
+ if(e.type==='kolom')inner=`<div class="cols"><div class="colbox" contenteditable="true">Kolom kiri — tulis di sini.</div><div class="colbox" contenteditable="true">Kolom kanan — tulis di sini.</div></div>`;
+ return `<div class="element width-${e.width||'penuh'} ${selected===e.id?'selected':''}" onclick="selectElement(${e.id},event)"><span class="tag">${labels[e.type]}</span>${inner}</div>`;
+}
+function renderCanvas(){
+ let p=pages[current];
+ $('#canvas').innerHTML=`<div class="pagekicker">${p.bab} • Halaman ${current+1} dari ${pages.length}</div>`+p.elements.map(elementHTML).join('')+
+ `<button class="addpage" style="margin-top:26px" onclick="setTab('elements');document.querySelector('#left').classList.add('open')">＋ Tambah Elemen di Halaman Ini</button>`;
+}
+function findEl(id){return pages[current].elements.find(e=>e.id===id)}
+function selectElement(id,ev){if(ev)ev.stopPropagation();selected=id;renderCanvas();renderSettings()}
+function editText(id,text,field='text'){let e=findEl(id);if(e&&e[field]!==text){snapshot();e[field]=text;saved()}}
+function editCell(id,r,c,text){let e=findEl(id);if(e.rows[r][c]!==text){snapshot();e.rows[r][c]=text;saved()}}
+function setCorrect(id,i){snapshot();findEl(id).correct=i;saved();renderAll()}
+function setDensity(id,v){findEl(id).density=+v;saved();renderCanvas();renderSettings()}
+function insertElement(type){
+ snapshot();let base={id:++uid,type,width:'penuh'};
+ const defaults={teks:{text:'Tulis teks di sini. Klik lalu mulai menulis.',size:'sedang',color:'#334155',align:'left'},judul:{text:'Judul baru',size:'besar',color:'#17202b',align:'left'},gambar:{caption:'Keterangan gambar',align:'center'},video:{caption:'Keterangan video',align:'center',auto:false},tabel:{rows:[['Judul 1','Judul 2','Judul 3'],['Isi','Isi','Isi'],['Isi','Isi','Isi']],header:true,style:'bergaris',align:'left'},soal:{question:'Tulis pertanyaan di sini?',options:['Pilihan A','Pilihan B','Pilihan C'],correct:0,points:10,explain:true,shuffle:false},lab:{title:'Lab Virtual',density:600,hint:true},kotak:{title:'Penting',text:'Tulis hal penting di sini.',color:'kuning',hint:true},garis:{},kolom:{}};
+ let e={...base,...defaults[type]};pages[current].elements.push(e);selected=e.id;$('#left').classList.remove('open');saved();renderAll();toast(labels[type]+' ditambahkan ke halaman');
+ setTimeout(()=>document.querySelector('.element.selected')?.scrollIntoView({behavior:'smooth',block:'center'}),50);
+}
+function seg(label,options,value,fn){return `<div class="setting"><label>${label}</label><div class="seg">${options.map(o=>`<button class="${String(o[0])===String(value)?'active':''}" onclick="${fn}('${o[0]}')">${o[1]}</button>`).join('')}</div></div>`}
+function renderSettings(){
+ let box=$('#settings'),e=findEl(selected);
+ $('#layout').classList.toggle('with-settings',!!e);box.hidden=!e;if(!e)return;
+ let h=`<div style="display:flex;justify-content:space-between;align-items:start"><div><h2>Atur Elemen</h2><p class="sub">${labels[e.type]} terpilih. Perubahan langsung terlihat di halaman.</p></div><button class="iconbtn" style="color:#334155" onclick="selectElement(null)">✕</button></div>`;
+ h+=seg('Lebar elemen',[['sempit','Sempit'],['sedang','Sedang'],['penuh','Sepenuh halaman']],e.width||'penuh','setPropWidth');
+ if(e.type==='teks'||e.type==='judul'){
+  h+=seg('Ukuran huruf',[['kecil','Kecil'],['sedang','Sedang'],['besar','Besar'],['judul','Judul']],e.size,'setPropSize');
+  h+=seg('Rata teks',[['left','Kiri'],['center','Tengah']],e.align,'setPropAlign');
+  h+=`<div class="setting"><label>Warna huruf</label><div class="swatches">${['#17202b','#0e7490','#15803d','#b45309','#be123c','#6d28d9'].map(c=>`<button class="sw ${e.color===c?'active':''}" style="background:${c}" onclick="setPropColor('${c}')" aria-label="Warna ${c}"></button>`).join('')}</div></div>`;
+  if(e.type==='teks')h+=seg('Penekanan',[['bold','Tebal'],['italic','Miring'],['highlight','Sorot kuning']],'','toggleProp');
+ }
+ if(e.type==='gambar'){h+=seg('Posisi gambar',[['left','Kiri'],['center','Tengah']],e.align,'setPropAlign');h+=`<div class="setting"><label>Keterangan gambar</label><input style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:11px" value="${esc(e.caption)}" onchange="setPropText('caption',this.value)"></div><button class="dup" onclick="toast('Pilih gambar dari perangkat')">Ganti Gambar</button>`}
+ if(e.type==='video'){h+=seg('Putar otomatis',[['false','Tidak'],['true','Ya']],String(e.auto),'setPropAuto');h+='<p class="hint">Tidak disarankan agar hemat kuota siswa.</p>'}
+ if(e.type==='tabel'){
+  h+=`<div class="setting"><label>Baris: ${e.rows.length}</label><div class="stepper"><button onclick="tableSize(-1,0)">−</button><button onclick="tableSize(1,0)">＋</button></div></div>`;
+  h+=`<div class="setting"><label>Kolom: ${e.rows[0].length}</label><div class="stepper"><button onclick="tableSize(0,-1)">−</button><button onclick="tableSize(0,1)">＋</button></div></div>`;
+  h+=seg('Baris pertama sebagai judul',[['true','Ya'],['false','Tidak']],String(e.header),'setPropHeader');
+  h+=seg('Gaya tabel',[['polos','Polos'],['bergaris','Bergaris'],['berwarna','Berwarna']],e.style,'setPropStyle');
+  h+=seg('Letak isi sel',[['left','Rata kiri'],['center','Tengah']],e.align,'setPropAlign');
+ }
+ if(e.type==='soal'){h+=seg('Poin soal',[['5','5'],['10','10'],['20','20']],String(e.points),'setPropPoints');h+=seg('Pembahasan setelah menjawab',[['true','Tampil'],['false','Sembunyi']],String(e.explain),'setPropExplain');h+=seg('Acak urutan pilihan',[['false','Tidak'],['true','Ya']],String(e.shuffle),'setPropShuffle')}
+ if(e.type==='lab'){h+=seg('Tampilkan petunjuk',[['true','Ya'],['false','Tidak']],String(e.hint),'setPropHint')}
+ if(e.type==='kotak'){h+=seg('Warna kotak',[['kuning','Kuning'],['hijau','Hijau'],['biru','Biru'],['merah','Merah']],e.color,'setPropBoxColor');h+=seg('Petunjuk kecil',[['true','Tampil'],['false','Sembunyi']],String(e.hint),'setPropHint')}
+ h+=`<div class="setting"><button class="dup" onclick="duplicateElement()">Duplikat Elemen</button><button class="danger" onclick="deleteElement()">Hapus Elemen</button></div>`;
+ box.innerHTML=h;
+}
+function upd(fn){snapshot();fn(findEl(selected));saved();renderAll()}
+function setPropWidth(v){upd(e=>e.width=v)}function setPropSize(v){upd(e=>e.size=v)}function setPropAlign(v){upd(e=>e.align=v)}function setPropColor(v){upd(e=>e.color=v)}
+function toggleProp(v){upd(e=>e[v]=!e[v])}function setPropText(f,v){upd(e=>e[f]=v)}function setPropAuto(v){upd(e=>e.auto=v==='true')}
+function setPropHeader(v){upd(e=>e.header=v==='true')}function setPropStyle(v){upd(e=>e.style=v)}function setPropPoints(v){upd(e=>e.points=+v)}
+function setPropExplain(v){upd(e=>e.explain=v==='true')}function setPropShuffle(v){upd(e=>{e.shuffle=v==='true';if(e.shuffle){let c=e.options[e.correct];e.options.reverse();e.correct=e.options.indexOf(c)}})}
+function setPropHint(v){upd(e=>e.hint=v==='true')}function setPropBoxColor(v){upd(e=>e.color=v)}
+function tableSize(dr,dc){upd(e=>{if(dr>0)e.rows.push(Array(e.rows[0].length).fill('Isi'));if(dr<0&&e.rows.length>1)e.rows.pop();if(dc>0)e.rows.forEach(r=>r.push('Isi'));if(dc<0&&e.rows[0].length>1)e.rows.forEach(r=>r.pop())})}
+function duplicateElement(){snapshot();let i=pages[current].elements.findIndex(e=>e.id===selected);let c=JSON.parse(JSON.stringify(pages[current].elements[i]));c.id=++uid;pages[current].elements.splice(i+1,0,c);selected=c.id;saved();renderAll()}
+function deleteElement(){snapshot();pages[current].elements=pages[current].elements.filter(e=>e.id!==selected);selected=null;saved();renderAll();toast('Elemen dihapus — bisa diurungkan')}
+function undo(){if(!history.length)return toast('Tidak ada yang bisa diurungkan');pages=JSON.parse(history.pop());current=Math.min(current,pages.length-1);selected=null;saved();renderAll();toast('Perubahan diurungkan')}
+function renderAll(){renderPages();renderCanvas();renderSettings()}
+$('#elementGrid').innerHTML=elementTypes.map(t=>`<button class="elbtn" onclick="insertElement('${t[0]}')"><span class="elicon">${t[1]}</span>${t[2]}</button>`).join('');
+renderAll();
+</script></body></html>
