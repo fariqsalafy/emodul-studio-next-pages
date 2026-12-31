@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eModul Studio — Mockup untuk Guru</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1c2434; --muted:#5b6577; --line:#e2e6f0;
+  --brand:#2563eb; --brand-dark:#1d4ed8; --brand-soft:#e8effd;
+  --green:#15803d; --green-soft:#e7f6ec; --amber:#b45309; --amber-soft:#fdf3e3;
+  --radius:16px; --shadow:0 2px 10px rgba(28,36,52,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px;border-radius:8px}
+
+/* ---------- Kerangka ---------- */
+.shell{display:flex;min-height:100vh}
+.side{width:248px;flex:0 0 248px;background:var(--card);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.25rem}
+.logo b{font-size:1.05rem;display:block;line-height:1.2}
+.logo small{color:var(--muted)}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border-radius:12px;font-size:1.02rem;text-align:left;color:var(--ink)}
+.navbtn .ic{font-size:1.25rem;width:26px;text-align:center}
+.navbtn:hover{background:var(--brand-soft)}
+.navbtn.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:700}
+.side .who{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 2px;display:flex;gap:10px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:#fde68a;display:grid;place-items:center;font-weight:700;color:#92400e;flex:0 0 42px}
+.who small{color:var(--muted);display:block}
+.main{flex:1;min-width:0;padding:28px clamp(16px,4vw,44px) 110px;max-width:1060px;margin:0 auto;width:100%}
+.screen{display:none}
+.screen.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h1{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.25}
+.sub{color:var(--muted);margin-top:6px;font-size:1.02rem}
+.bottomnav{display:none}
+
+/* ---------- Tombol & kartu ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 24px;border-radius:14px;font-size:1.05rem;font-weight:700;background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.btn:hover{background:var(--brand-dark)}
+.btn.big{min-height:62px;font-size:1.15rem;padding:14px 30px;border-radius:16px}
+.btn.soft{background:var(--brand-soft);color:var(--brand-dark);box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:.9rem;font-weight:600}
+.pill.draf{background:var(--amber-soft);color:var(--amber)}
+.pill.belum{background:var(--brand-soft);color:var(--brand-dark)}
+.pill.sudah{background:var(--green-soft);color:var(--green)}
+
+/* ---------- Beranda ---------- */
+.hero{margin-bottom:22px}
+.hero .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 16px;min-height:54px;margin:20px 0}
+.search input{border:none;outline:none;flex:1;font-size:1.05rem;background:none;min-width:0}
+.modlist{display:grid;gap:14px}
+.mod{display:flex;gap:16px;padding:18px;align-items:center;text-align:left;width:100%}
+.mod:hover{border-color:#c3d4f7}
+.mod .thumb{width:64px;height:64px;flex:0 0 64px;border-radius:14px;display:grid;place-items:center;font-size:1.9rem}
+.mod h3{font-size:1.12rem;line-height:1.35}
+.mod p{color:var(--muted);font-size:.96rem;margin:2px 0 8px}
+.mod .go{margin-left:auto;font-size:1.4rem;color:var(--muted);flex:0 0 auto}
+.tip{display:flex;gap:12px;background:var(--green-soft);border-radius:var(--radius);padding:16px 18px;margin-top:22px}
+.tip .ic{font-size:1.3rem}
+
+/* ---------- Wizard ---------- */
+.steps{display:flex;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--muted);font-weight:600}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:.95rem;color:var(--ink)}
+.step.now{border-color:var(--brand);color:var(--brand-dark)}
+.step.now .n{background:var(--brand);color:#fff}
+.step.done{color:var(--green)}
+.step.done .n{background:var(--green);color:#fff}
+.wizcard{padding:clamp(18px,4vw,32px);margin-top:14px}
+.wizcard h2{font-size:1.3rem;margin-bottom:6px}
+.wizcard .hint{color:var(--muted);margin-bottom:20px}
+label.flabel{display:block;font-weight:700;margin:18px 0 8px}
+label.flabel:first-of-type{margin-top:0}
+.finput{width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:1.08rem;background:#fff}
+.finput:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px #dbeafe}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.choice{border:2px solid var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;background:#fff;min-height:150px}
+.choice .ic{font-size:2.2rem;display:block;margin-bottom:8px}
+.choice b{display:block;font-size:1.08rem;margin-bottom:4px}
+.choice small{color:var(--muted);font-size:.95rem}
+.choice.sel{border-color:var(--brand);background:var(--brand-soft)}
+.wiznav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+
+/* ---------- Editor ---------- */
+.edtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.edtop h1{font-size:1.35rem}
+.saved{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-weight:600;background:var(--green-soft);padding:7px 14px;border-radius:999px;font-size:.95rem}
+.edtop .spacer{flex:1}
+.edgrid{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+.bagianbox{padding:16px;position:sticky;top:18px}
+.bagianbox h3{font-size:1rem;margin-bottom:4px}
+.bagianbox .small{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.bitem{display:flex;gap:10px;width:100%;text-align:left;padding:12px;border-radius:12px;align-items:flex-start;min-height:52px}
+.bitem:hover{background:var(--bg)}
+.bitem.active{background:var(--brand-soft)}
+.bitem .n{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.bitem.active .n{background:var(--brand);color:#fff}
+.bitem b{display:block;font-size:1rem;line-height:1.35}
+.bitem small{color:var(--muted)}
+.addbagian{width:100%;margin-top:10px}
+.doc{padding:clamp(18px,4vw,36px)}
+.doc .kicker{color:var(--brand-dark);font-weight:700;font-size:.95rem;letter-spacing:.02em}
+.doc h2[contenteditable]{font-size:1.55rem;line-height:1.3;margin:6px 0 14px;border-radius:8px;padding:2px 6px;margin-left:-6px}
+.doc p[contenteditable]{font-size:1.08rem;margin-bottom:14px;border-radius:8px;padding:2px 6px;margin-left:-6px}
+[contenteditable]:hover{background:#f3f6fd}
+[contenteditable]:focus{background:#fff;outline:2px solid #bfdbfe}
+.callout{background:var(--amber-soft);border-left:6px solid #f59e0b;border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem}
+.callout b{color:var(--amber)}
+.labbox{background:#eef6ff;border:1.5px dashed #93c5fd;border-radius:var(--radius);padding:18px;margin:16px 0;text-align:center}
+.labbox .ic{font-size:2rem}
+.quizbox{border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
+.quizbox .tag{color:var(--brand-dark);font-weight:700;font-size:.92rem}
+.quizbox h4{font-size:1.1rem;margin:4px 0 12px}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;min-height:54px;cursor:pointer;font-size:1.05rem}
+.opt input{width:24px;height:24px;accent-color:var(--green);flex:0 0 24px}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt .mark{margin-left:auto;color:var(--green);font-weight:700;display:none}
+.opt.correct .mark{display:block}
+.quiznote{color:var(--muted);font-size:.95rem}
+.hintbox{display:flex;gap:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:1rem}
+.addisi{width:100%;min-height:60px;border:2px dashed #b9c8e8;border-radius:var(--radius);color:var(--brand-dark);font-weight:700;font-size:1.1rem;background:#f8faff;margin-top:6px}
+.addisi:hover{background:var(--brand-soft)}
+.sheetwrap{position:fixed;inset:0;background:rgba(20,28,45,.45);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.sheetwrap.on{display:flex}
+.sheet{background:#fff;width:min(640px,100%);border-radius:22px 22px 0 0;padding:22px;max-height:88vh;overflow:auto}
+.sheet h3{font-size:1.25rem;margin-bottom:4px}
+.sheet .sub2{color:var(--muted);margin-bottom:16px}
+.isigrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.isi{display:flex;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:16px;min-height:78px;background:#fff}
+.isi:hover{border-color:var(--brand);background:var(--brand-soft)}
+.isi .ic{font-size:1.9rem}
+.isi b{display:block;font-size:1.05rem}
+.isi small{color:var(--muted)}
+.sheet .cancel{width:100%;margin-top:16px}
+
+/* ---------- Siswa / Presentasi ---------- */
+.toggle{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:5px;gap:5px;margin:18px 0;flex-wrap:wrap}
+.toggle button{min-height:50px;padding:10px 20px;border-radius:10px;font-weight:700;font-size:1.02rem;color:var(--muted)}
+.toggle button.active{background:var(--brand);color:#fff}
+.phone{width:min(390px,100%);margin:0 auto;background:#fff;border:2px solid #d5dbe8;border-radius:34px;box-shadow:0 12px 34px rgba(28,36,52,.14);overflow:hidden}
+.phone .bar{background:var(--brand);color:#fff;padding:16px 20px}
+.phone .bar b{font-size:1.05rem;display:block}
+.phone .bar small{opacity:.85}
+.prog{height:8px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:10px}
+.prog i{display:block;height:100%;width:50%;background:#fff;border-radius:99px}
+.phone .body{padding:20px;max-height:560px;overflow:auto}
+.phone h3{font-size:1.25rem;margin-bottom:10px}
+.phone p{margin-bottom:12px;font-size:1.05rem}
+.ship{font-size:3.4rem;text-align:center;padding:8px 0}
+.tank{background:linear-gradient(#bae6fd,#7dd3fc);border-radius:14px;height:150px;position:relative;overflow:hidden;margin:12px 0}
+.block{position:absolute;left:50%;transform:translateX(-50%);width:110px;height:64px;background:#b45309;border-radius:8px;color:#fff;display:grid;place-items:center;font-weight:700;transition:top .25s}
+input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
+.labstatus{text-align:center;font-weight:700;font-size:1.08rem}
+.sopt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;min-height:54px;font-size:1.05rem;background:#fff}
+.sopt.right{border-color:var(--green);background:var(--green-soft)}
+.sopt.wrong{border-color:#dc2626;background:#fef2f2}
+.feedback{display:none;border-radius:12px;padding:14px 16px;margin-top:6px}
+.feedback.on{display:block}
+.feedback.ok{background:var(--green-soft);color:#14532d}
+.feedback.no{background:#fef2f2;color:#7f1d1d}
+.phonenav{display:flex;gap:10px;padding:14px 20px 20px}
+.phonenav .btn{flex:1}
+.present{background:#10203f;color:#fff;border-radius:22px;padding:clamp(22px,5vw,52px);text-align:center}
+.present .kicker{color:#93c5fd;font-weight:700}
+.present h2{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.25;margin:10px 0 16px}
+.present p{font-size:clamp(1.1rem,2.6vw,1.4rem);color:#dbeafe;max-width:760px;margin:0 auto 14px}
+.present .ship{font-size:5rem}
+.present .navrow{display:flex;justify-content:space-between;margin-top:26px;gap:12px;flex-wrap:wrap}
+.teacher-note{background:var(--amber-soft);border-radius:12px;padding:14px 18px;margin-top:16px;font-size:1.02rem}
+
+/* ---------- Bagikan / Kelas / Bantuan ---------- */
+.sharecard{padding:clamp(18px,4vw,30px);margin-top:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:52px;padding:10px 20px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:1.05rem;background:#fff}
+.chip.sel{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.donebox{text-align:center;padding:10px 0}
+.donebox .big-ic{font-size:3.4rem}
+.linkrow{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.linkrow .finput{flex:1;min-width:220px;font-size:1.02rem}
+.code{font-size:2rem;font-weight:800;letter-spacing:.35em;background:var(--bg);border:1.5px dashed #b9c8e8;border-radius:14px;padding:14px;text-align:center}
+.classgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.classcard{padding:20px;text-align:left}
+.classcard .ic{font-size:1.9rem}
+.classcard h3{font-size:1.12rem;margin:6px 0 2px}
+.classcard p{color:var(--muted)}
+.faq{padding:6px 20px;margin-top:16px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq details:last-child{border-bottom:none}
+.faq summary{font-weight:700;font-size:1.08rem;padding:14px 0;cursor:pointer;min-height:52px}
+.faq p{color:var(--muted);padding-bottom:16px;font-size:1.03rem}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1c2434;color:#fff;padding:14px 22px;border-radius:14px;font-size:1.02rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.mocknote{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:.98rem}
+
+/* ---------- HP ---------- */
+@media(max-width:820px){
+  .side{display:none}
+  .main{padding:20px 16px 120px}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;font-size:.92rem;font-weight:600;color:var(--muted);min-height:58px}
+  .bottomnav button .ic{font-size:1.35rem}
+  .bottomnav button.active{color:var(--brand-dark);background:var(--brand-soft)}
+  .frow,.choices{grid-template-columns:1fr}
+  .choice{min-height:0;text-align:left;display:flex;gap:14px;align-items:center}
+  .choice .ic{margin:0}
+  .edgrid{grid-template-columns:1fr}
+  .bagianbox{position:static;display:none}
+  .bagianbox.open{display:block}
+  .isigrid{grid-template-columns:1fr}
+  .mod .thumb{width:52px;height:52px;flex-basis:52px;font-size:1.5rem}
+  .hero .btn.big{width:100%}
+}
+@media(min-width:821px){ .only-mobile{display:none!important} }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Menu samping (laptop) -->
+  <aside class="side">
+    <div class="logo"><div class="mark">📘</div><div><b>eModul Studio</b><small>Untuk Bapak/Ibu Guru</small></div></div>
+    <button class="navbtn active" data-nav="beranda"><span class="ic">📚</span>Modul Saya</button>
+    <button class="navbtn" data-nav="kelas"><span class="ic">👩‍🏫</span>Kelas</button>
+    <button class="navbtn" data-nav="bantuan"><span class="ic">💬</span>Bantuan</button>
+    <div class="who"><div class="avatar">MF</div><div><b>Pak Fariq</b><small>Guru IPA • SMP Al Abidin</small></div></div>
+  </aside>
+
+  <main class="main">
+    <div class="mocknote">👀 Ini <b>contoh tampilan (mockup)</b> untuk dinilai. Semua tombol bisa diklik dan dicoba, tetapi isinya belum tersimpan sungguhan.</div>
+
+    <!-- ============ 1. BERANDA ============ -->
+    <section class="screen on" id="scr-beranda">
+      <div class="hero">
+        <div class="row">
+          <div>
+            <h1>Selamat pagi, Pak Fariq 👋</h1>
+            <p class="sub">Mau membuat bahan belajar apa hari ini?</p>
+          </div>
+          <button class="btn big" onclick="go('buat')">＋ Buat Modul Baru</button>
+        </div>
+      </div>
+      <div class="search"><span>🔎</span><input id="cari" type="search" placeholder="Cari modul… misalnya: Archimedes" oninput="filterModul(this.value)"></div>
+      <h2 style="font-size:1.2rem;margin-bottom:12px">Modul Saya</h2>
+      <div class="modlist" id="modlist">
+        <button class="card mod" data-title="mengapa kapal besi bisa terapung hukum archimedes" onclick="go('editor')">
+          <div class="thumb" style="background:#e0f2fe">🚢</div>
+          <div><h3>Mengapa Kapal Besi Bisa Terapung?</h3><p>IPA • Kelas 8 • 6 bagian • diubah kemarin</p><span class="pill belum">Siap dibagikan</span></div>
+          <span class="go">›</span>
+        </button>
+        <button class="card mod" data-title="pecahan campuran matematika" onclick="go('editor')">
+          <div class="thumb" style="background:#fef3c7">🍕</div>
+          <div><h3>Pecahan Campuran Itu Mudah</h3><p>Matematika • Kelas 7 • 4 bagian • diubah 3 hari lalu</p><span class="pill sudah">Sudah dibagikan ke 8A</span></div>
+          <span class="go">›</span>
+        </button>
+        <button class="card mod" data-title="sistem pernapasan manusia" onclick="go('editor')">
+          <div class="thumb" style="background:#dcfce7">🫁</div>
+          <div><h3>Sistem Pernapasan Manusia</h3><p>IPA • Kelas 8 • 2 bagian • diubah minggu lalu</p><span class="pill draf">Masih draf</span></div>
+          <span class="go">›</span>
+        </button>
+      </div>
+      <p id="tidakada" class="sub" style="display:none;margin-top:14px">Tidak ada modul dengan kata itu. Coba kata lain, ya.</p>
+      <div class="tip"><span class="ic">💡</span><p><b>Baru pertama kali?</b> Tekan <b>Buat Modul Baru</b>, lalu pilih <b>Pakai contoh</b>. Bapak/Ibu tinggal mengganti isinya sedikit demi sedikit.</p></div>
+    </section>
+
+    <!-- ============ 2. BUAT MODUL (WIZARD) ============ -->
+    <section class="screen" id="scr-buat">
+      <button class="btn ghost" onclick="go('beranda')">← Kembali</button>
+      <h1 style="margin-top:16px">Buat Modul Baru</h1>
+      <p class="sub">Tiga langkah singkat. Tidak sampai satu menit.</p>
+      <div class="steps" id="steps">
+        <div class="step now"><span class="n">1</span>Judul modul</div>
+        <div class="step"><span class="n">2</span>Cara mulai</div>
+        <div class="step"><span class="n">3</span>Selesai</div>
+      </div>
+
+      <div class="card wizcard" id="wiz1">
+        <h2>Langkah 1 — Modul ini tentang apa?</h2>
+        <p class="hint">Tulis judul seperti Bapak/Ibu menyebutnya di kelas. Bisa diganti kapan saja.</p>
+        <label class="flabel" for="judul">Judul modul</label>
+        <input class="finput" id="judul" value="Mengapa Kapal Besi Bisa Terapung?" placeholder="Misalnya: Mengapa Kapal Besi Bisa Terapung?">
+        <div class="frow">
+          <div><label class="flabel" for="mapel">Mata pelajaran</label>
+            <select class="finput" id="mapel"><option>IPA</option><option>Matematika</option><option>Bahasa Indonesia</option><option>Bahasa Inggris</option><option>IPS</option><option>Lainnya</option></select></div>
+          <div><label class="flabel" for="kelas">Untuk kelas</label>
+            <select class="finput" id="kelas"><option>Kelas 7</option><option selected>Kelas 8</option><option>Kelas 9</option></select></div>
+        </div>
+        <div class="wiznav"><span></span><button class="btn big" onclick="wiz(2)">Lanjut →</button></div>
+      </div>
+
+      <div class="card wizcard" id="wiz2" style="display:none">
+        <h2>Langkah 2 — Mau mulai dari mana?</h2>
+        <p class="hint">Pilih yang paling ringan. Isinya tetap bisa diubah semua.</p>
+        <div class="choices">
+          <button class="choice" onclick="pilihCara(this)"><span class="ic">📄</span><span><b>Mulai kosong</b><small>Halaman bersih, Bapak/Ibu menulis sendiri dari awal.</small></span></button>
+          <button class="choice sel" onclick="pilihCara(this)"><span class="ic">✨</span><span><b>Pakai contoh</b><small>Sudah ada isi contoh lengkap. Tinggal disesuaikan. <b>Paling mudah.</b></small></span></button>
+          <button class="choice" onclick="pilihCara(this)"><span class="ic">📋</span><span><b>Salin modul lama</b><small>Ambil modul yang pernah dibuat, lalu ubah seperlunya.</small></span></button>
+        </div>
+        <div class="wiznav">
+          <button class="btn ghost" onclick="wiz(1)">← Kembali</button>
+          <button class="btn big" onclick="wiz(3)">Buat Modul ✓</button>
+        </div>
+      </div>
+
+      <div class="card wizcard" id="wiz3" style="display:none">
+        <div class="donebox">
+          <div class="big-ic">🎉</div>
+          <h2>Modul Bapak/Ibu sudah jadi!</h2>
+          <p class="hint" style="margin-top:8px">Sekarang tinggal memeriksa isinya. Semua perubahan <b>tersimpan otomatis</b>, jadi tidak perlu menekan tombol simpan.</p>
+          <button class="btn big" onclick="go('editor')">Buka dan Periksa Isinya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. EDITOR ============ -->
+    <section class="screen" id="scr-editor">
+      <div class="edtop">
+        <button class="btn ghost" onclick="go('beranda')">← Modul Saya</button>
+        <h1>Mengapa Kapal Besi Bisa Terapung?</h1>
+        <span class="saved" id="saved">✓ Tersimpan otomatis • baru saja</span>
+        <span class="spacer"></span>
+        <button class="btn soft" onclick="undo()">↩ Urungkan</button>
+        <button class="btn soft" onclick="go('siswa')">👀 Lihat sebagai Siswa</button>
+        <button class="btn green" onclick="go('bagikan')">Bagikan ke Kelas</button>
+      </div>
+      <button class="btn ghost only-mobile" style="width:100%;margin-bottom:14px" onclick="document.getElementById('bagianbox').classList.toggle('open')">☰ Daftar Bagian (6 bagian)</button>
+      <div class="edgrid">
+        <aside class="card bagianbox" id="bagianbox">
+          <h3>Isi modul ini</h3>
+          <p class="small">Siswa membaca dari atas ke bawah, satu bagian setiap layar.</p>
+          <div id="bagianlist"></div>
+          <button class="btn soft addbagian" onclick="tambahBagian()">＋ Tambah Bagian</button>
+        </aside>
+
+        <article class="card doc" id="doc">
+          <div class="kicker" id="d-kicker">BAGIAN 3 DARI 6 • PRAKTIKUM</div>
+          <h2 contenteditable="true" oninput="sentuh()">Coba Sendiri: Mana yang Terapung?</h2>
+          <p contenteditable="true" oninput="sentuh()">Geser pengatur di bawah ini, lalu perhatikan baloknya. Kayu terapung, batu tenggelam. Menurutmu, apa yang membedakannya?</p>
+          <div class="labbox">
+            <div class="ic">🧪</div>
+            <b>Lab Virtual: Massa Jenis Balok</b>
+            <p style="color:var(--muted)">Siswa bisa menggeser dan mencoba sendiri di HP mereka.</p>
+          </div>
+          <div class="callout"><b>⭐ Kotak Penting:</b> Benda terapung bila massa jenisnya lebih kecil daripada massa jenis air.</div>
+
+          <div class="quizbox">
+            <div class="tag">❓ SOAL PILIHAN GANDA</div>
+            <h4 contenteditable="true" oninput="sentuh()">Sebuah balok bermassa jenis 600 kg/m³ dimasukkan ke air. Balok itu akan…</h4>
+            <label class="opt correct"><input type="checkbox" checked onchange="centang(this)">Terapung<span class="mark">✓ Jawaban benar</span></label>
+            <label class="opt"><input type="checkbox" onchange="centang(this)">Melayang di tengah air<span class="mark">✓ Jawaban benar</span></label>
+            <label class="opt"><input type="checkbox" onchange="centang(this)">Tenggelam ke dasar<span class="mark">✓ Jawaban benar</span></label>
+            <p class="quiznote">☑ Centang jawaban yang benar. Siswa baru melihat kunci setelah menjawab.</p>
+          </div>
+
+          <div id="tambahan"></div>
+          <div class="hintbox"><span>💡</span><p>Bagian ini sudah cukup panjang untuk satu layar HP. Bila mau menambah materi baru, lebih baik buat <b>bagian baru</b> supaya siswa tidak lelah menggulir.</p></div>
+          <button class="addisi" onclick="bukaSheet()">＋ Tambah Isi</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 4. LIHAT SEBAGAI SISWA ============ -->
+    <section class="screen" id="scr-siswa">
+      <button class="btn ghost" onclick="go('editor')">← Kembali Mengedit</button>
+      <h1 style="margin-top:16px">Begini tampilan di mata siswa</h1>
+      <p class="sub">Isi yang sama, dua cara memakai: siswa belajar sendiri di HP, atau Bapak/Ibu tampilkan di kelas.</p>
+      <div class="toggle">
+        <button id="tg-belajar" class="active" onclick="modeSiswa('belajar')">📱 Di HP Siswa</button>
+        <button id="tg-presentasi" onclick="modeSiswa('presentasi')">🖥️ Presentasi di Kelas</button>
+      </div>
+
+      <div id="view-belajar">
+        <div class="phone">
+          <div class="bar"><b>Mengapa Kapal Besi Bisa Terapung?</b><small>Bagian 3 dari 6 • Praktikum</small><div class="prog"><i></i></div></div>
+          <div class="body">
+            <h3>Coba Sendiri: Mana yang Terapung?</h3>
+            <p>Geser pengaturnya, lalu lihat baloknya.</p>
+            <div class="tank"><div class="block" id="balok" style="top:18px">Balok</div></div>
+            <input type="range" min="400" max="2000" step="20" value="600" oninput="geserLab(this.value)" aria-label="Massa jenis balok">
+            <p class="labstatus" id="labstatus">600 kg/m³ — balok terapung 🎈</p>
+            <h3 style="margin-top:18px">Cek pemahamanmu</h3>
+            <p>Balok 600 kg/m³ di dalam air akan…</p>
+            <button class="sopt" onclick="jawab(this,true)">Terapung</button>
+            <button class="sopt" onclick="jawab(this,false)">Melayang di tengah air</button>
+            <button class="sopt" onclick="jawab(this,false)">Tenggelam ke dasar</button>
+            <div class="feedback" id="feedback"></div>
+          </div>
+          <div class="phonenav"><button class="btn ghost">← Sebelumnya</button><button class="btn">Berikutnya →</button></div>
+        </div>
+      </div>
+
+      <div id="view-presentasi" style="display:none">
+        <div class="present">
+          <div class="kicker">BAGIAN 1 DARI 6 • FENOMENA</div>
+          <div class="ship">🚢</div>
+          <h2>Kapal besi yang sangat berat bisa terapung.<br>Paku kecil justru tenggelam. Mengapa?</h2>
+          <p>Tanya dulu ke siswa: menurut mereka, apa bedanya kapal dan paku?</p>
+          <div class="navrow"><button class="btn ghost">← Sebelumnya</button><button class="btn">Bagian Berikutnya →</button></div>
+        </div>
+        <div class="teacher-note">📌 <b>Catatan untuk Bapak/Ibu</b> (tidak terlihat siswa): beri waktu 1 menit untuk siswa berdiskusi berpasangan sebelum lanjut. Kunci soal baru tampil setelah Bapak/Ibu menekannya.</div>
+      </div>
+    </section>
+
+    <!-- ============ 5. BAGIKAN KE KELAS ============ -->
+    <section class="screen" id="scr-bagikan">
+      <button class="btn ghost" onclick="go('editor')">← Kembali Mengedit</button>
+      <h1 style="margin-top:16px">Bagikan ke Kelas</h1>
+      <p class="sub">Siswa cukup membuka tautan atau memasukkan kode. Tidak perlu membuat akun.</p>
+
+      <div class="card sharecard" id="share-form">
+        <label class="flabel" style="margin-top:0">1. Pilih kelasnya</label>
+        <div class="chips">
+          <button class="chip" onclick="pilihKelas(this)">Kelas 8A</button>
+          <button class="chip sel" onclick="pilihKelas(this)">Kelas 8B</button>
+          <button class="chip" onclick="pilihKelas(this)">Kelas 8C</button>
+          <button class="chip" onclick="pilihKelas(this)">Semua kelas 8</button>
+        </div>
+        <label class="flabel" for="tenggat">2. Batas waktu <span style="color:var(--muted);font-weight:400">(boleh dikosongkan)</span></label>
+        <input class="finput" id="tenggat" type="date" style="max-width:320px">
+        <div class="wiznav"><span></span><button class="btn big green" onclick="bagikan()">Bagikan Sekarang ✓</button></div>
+      </div>
+
+      <div class="card sharecard" id="share-done" style="display:none">
+        <div class="donebox">
+          <div class="big-ic">✅</div>
+          <h2>Sudah dibagikan ke <span id="kelas-terpilih">Kelas 8B</span></h2>
+          <p class="sub">Kirim tautan ini ke grup kelas, atau tulis kodenya di papan tulis.</p>
+        </div>
+        <div class="linkrow">
+          <input class="finput" id="tautan" readonly value="https://emodul.id/m/kapal-terapung">
+          <button class="btn" onclick="salin('tautan','Tautan tersalin. Tinggal tempel di grup kelas.')">📋 Salin Tautan</button>
+        </div>
+        <p style="text-align:center;color:var(--muted);margin-bottom:8px">atau kode untuk siswa:</p>
+        <div class="code">KAPAL8</div>
+        <div class="wiznav">
+          <button class="btn ghost" onclick="go('beranda')">Selesai, ke Modul Saya</button>
+          <button class="btn soft" onclick="salinKode()">📋 Salin Kode</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KELAS ============ -->
+    <section class="screen" id="scr-kelas">
+      <h1>Kelas Saya</h1>
+      <p class="sub">Lihat modul apa saja yang sudah diterima tiap kelas.</p>
+      <div class="classgrid">
+        <button class="card classcard" onclick="go('bagikan')"><div class="ic">🧑‍🎓</div><h3>Kelas 8A</h3><p>32 siswa • 3 modul dibagikan</p></button>
+        <button class="card classcard" onclick="go('bagikan')"><div class="ic">🧑‍🎓</div><h3>Kelas 8B</h3><p>30 siswa • 3 modul dibagikan</p></button>
+        <button class="card classcard" onclick="go('bagikan')"><div class="ic">🧑‍🎓</div><h3>Kelas 8C</h3><p>31 siswa • 2 modul dibagikan</p></button>
+        <button class="card classcard" onclick="toast('Di tampilan sungguhan, di sini Bapak/Ibu menambah kelas baru.')"><div class="ic">➕</div><h3>Tambah Kelas</h3><p>Buat kelas baru dalam semenit</p></button>
+      </div>
+    </section>
+
+    <!-- ============ BANTUAN ============ -->
+    <section class="screen" id="scr-bantuan">
+      <h1>Bantuan</h1>
+      <p class="sub">Pertanyaan yang paling sering ditanyakan guru.</p>
+      <div class="card faq">
+        <details open><summary>Bagaimana cara membuat modul pertama saya?</summary><p>Tekan tombol <b>Buat Modul Baru</b> di halaman Modul Saya, isi judulnya, lalu pilih <b>Pakai contoh</b>. Isi contohnya tinggal diganti sesuai materi Bapak/Ibu.</p></details>
+        <details><summary>Apakah saya harus menekan tombol simpan?</summary><p>Tidak perlu. Semua perubahan <b>tersimpan otomatis</b>. Tandanya tulisan hijau “Tersimpan otomatis” di bagian atas halaman mengedit.</p></details>
+        <details><summary>Saya salah menghapus. Bisa dikembalikan?</summary><p>Bisa. Tekan tombol <b>↩ Urungkan</b> di bagian atas halaman mengedit untuk membatalkan perubahan terakhir.</p></details>
+        <details><summary>Bagaimana siswa membuka modulnya?</summary><p>Tekan <b>Bagikan ke Kelas</b>, pilih kelasnya, lalu kirim tautannya ke grup kelas atau tulis kodenya di papan tulis. Siswa tidak perlu membuat akun.</p></details>
+        <details><summary>Masih bingung?</summary><p>Hubungi admin sekolah atau kirim pesan ke tim eModul Studio. Kami bantu sampai bisa.</p></details>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Menu bawah (HP) -->
+<nav class="bottomnav">
+  <button data-nav="beranda" class="active"><span class="ic">📚</span>Modul Saya</button>
+  <button data-nav="kelas"><span class="ic">👩‍🏫</span>Kelas</button>
+  <button data-nav="bantuan"><span class="ic">💬</span>Bantuan</button>
+</nav>
+
+<!-- Pilihan Tambah Isi -->
+<div class="sheetwrap" id="sheet" onclick="if(event.target===this)tutupSheet()">
+  <div class="sheet" role="dialog" aria-label="Tambah isi">
+    <h3>Tambah apa ke bagian ini?</h3>
+    <p class="sub2">Pilih satu. Nanti masih bisa diubah atau dihapus.</p>
+    <div class="isigrid">
+      <button class="isi" onclick="tambahIsi('teks')"><span class="ic">✍️</span><span><b>Teks</b><small>Paragraf penjelasan</small></span></button>
+      <button class="isi" onclick="tambahIsi('gambar')"><span class="ic">🖼️</span><span><b>Gambar</b><small>Foto atau ilustrasi</small></span></button>
+      <button class="isi" onclick="tambahIsi('video')"><span class="ic">▶️</span><span><b>Video</b><small>Dari YouTube atau berkas</small></span></button>
+      <button class="isi" onclick="tambahIsi('soal')"><span class="ic">❓</span><span><b>Soal Pilihan Ganda</b><small>Centang jawaban benarnya</small></span></button>
+      <button class="isi" onclick="tambahIsi('lab')"><span class="ic">🧪</span><span><b>Lab Virtual</b><small>Siswa mencoba sendiri</small></span></button>
+      <button class="isi" onclick="tambahIsi('kotak')"><span class="ic">⭐</span><span><b>Kotak Penting</b><small>Untuk hal yang wajib diingat</small></span></button>
+    </div>
+    <button class="btn ghost cancel" onclick="tutupSheet()">Batal</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),3400)}
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $('scr-'+name).classList.add('on');
+  const navName=['beranda','kelas','bantuan'].includes(name)?name:'beranda';
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===navName));
+  window.scrollTo({top:0});
+  history.replaceState(null,'','#'+name);
+}
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
+
+/* Beranda */
+function filterModul(q){
+  q=q.trim().toLowerCase();let ada=false;
+  document.querySelectorAll('#modlist .mod').forEach(m=>{
+    const cocok=!q||m.dataset.title.includes(q);
+    m.style.display=cocok?'':'none'; if(cocok)ada=true;
+  });
+  $('tidakada').style.display=ada?'none':'block';
+}
+
+/* Wizard */
+function wiz(n){
+  [1,2,3].forEach(i=>$('wiz'+i).style.display=i===n?'':'none');
+  document.querySelectorAll('#steps .step').forEach((s,i)=>{
+    s.classList.toggle('now',i===n-1);
+    s.classList.toggle('done',i<n-1);
+    s.querySelector('.n').textContent=i<n-1?'✓':i+1;
+  });
+  window.scrollTo({top:0});
+}
+function pilihCara(el){document.querySelectorAll('.choice').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
+
+/* Editor */
+const bagian=[
+  ['Pembuka: Kapal vs Paku','Fenomena + tujuan belajar'],
+  ['Apa Itu Gaya Apung?','Konsep + video singkat'],
+  ['Coba Sendiri: Mana yang Terapung?','Lab virtual + 1 soal'],
+  ['Melihat Benda dari Segala Sisi','Objek 3D bisa diputar'],
+  ['Contoh Menghitung Gaya Apung','Langkah hitung + 1 soal'],
+  ['Rangkuman & Latihan Akhir','Penutup + 3 soal'],
+];
+let bagianAktif=2;
+function renderBagian(){
+  $('bagianlist').innerHTML=bagian.map((b,i)=>
+    `<button class="bitem ${i===bagianAktif?'active':''}" onclick="pilihBagian(${i})">
+       <span class="n">${i+1}</span><span><b>${b[0]}</b><small>${b[1]}</small></span></button>`).join('');
+}
+function pilihBagian(i){
+  bagianAktif=i;renderBagian();
+  $('d-kicker').textContent=`BAGIAN ${i+1} DARI ${bagian.length}`;
+  document.querySelector('#doc h2').textContent=bagian[i][0];
+  $('bagianbox').classList.remove('open');
+  toast('Membuka bagian '+(i+1)+': '+bagian[i][0]);
+}
+function tambahBagian(){
+  bagian.push(['Bagian Baru','Masih kosong — tekan Tambah Isi']);
+  renderBagian();pilihBagian(bagian.length-1);sentuh();
+}
+let simpanTimer;
+function sentuh(){
+  $('saved').textContent='… Menyimpan';
+  clearTimeout(simpanTimer);
+  simpanTimer=setTimeout(()=>$('saved').textContent='✓ Tersimpan otomatis • baru saja',700);
+}
+function centang(cb){
+  cb.closest('.opt').classList.toggle('correct',cb.checked);sentuh();
+  if(cb.checked)toast('Jawaban benar ditandai. Siswa tidak melihat tanda ini sebelum menjawab.');
+}
+function bukaSheet(){$('sheet').classList.add('on')}
+function tutupSheet(){$('sheet').classList.remove('on')}
+const isiBaru={
+  teks:'<p contenteditable="true" oninput="sentuh()">Tulis penjelasan di sini. Klik teks ini lalu ketik seperti di Word.</p>',
+  gambar:'<div class="labbox"><div class="ic">🖼️</div><b>Gambar</b><p style="color:var(--muted)">Di tampilan sungguhan, Bapak/Ibu memilih foto dari HP/komputer.</p></div>',
+  video:'<div class="labbox"><div class="ic">▶️</div><b>Video</b><p style="color:var(--muted)">Tempel tautan YouTube, videonya langsung tampil di sini.</p></div>',
+  soal:`<div class="quizbox"><div class="tag">❓ SOAL PILIHAN GANDA</div>
+        <h4 contenteditable="true" oninput="sentuh()">Tulis pertanyaannya di sini…</h4>
+        <label class="opt"><input type="checkbox" onchange="centang(this)">Pilihan A<span class="mark">✓ Jawaban benar</span></label>
+        <label class="opt"><input type="checkbox" onchange="centang(this)">Pilihan B<span class="mark">✓ Jawaban benar</span></label>
+        <p class="quiznote">☑ Centang jawaban yang benar.</p></div>`,
+  lab:'<div class="labbox"><div class="ic">🧪</div><b>Lab Virtual</b><p style="color:var(--muted)">Pilih percobaannya, siswa bisa mencoba sendiri.</p></div>',
+  kotak:'<div class="callout"><b>⭐ Kotak Penting:</b> <span contenteditable="true" oninput="sentuh()">tulis hal yang wajib diingat siswa di sini.</span></div>',
+};
+let riwayat=[];
+function tambahIsi(jenis){
+  tutupSheet();
+  const wrap=document.createElement('div');wrap.innerHTML=isiBaru[jenis];
+  const node=wrap.firstElementChild;$('tambahan').appendChild(node);riwayat.push(node);
+  sentuh();node.scrollIntoView({behavior:'smooth',block:'center'});
+  toast('Sudah ditambahkan. Tekan ↩ Urungkan bila tidak jadi.');
+}
+function undo(){
+  const node=riwayat.pop();
+  if(node){node.remove();sentuh();toast('Sudah diurungkan. Tenang, tidak ada yang rusak.')}
+  else toast('Belum ada perubahan yang perlu diurungkan.');
+}
+
+/* Siswa */
+function modeSiswa(m){
+  $('view-belajar').style.display=m==='belajar'?'':'none';
+  $('view-presentasi').style.display=m==='presentasi'?'':'none';
+  $('tg-belajar').classList.toggle('active',m==='belajar');
+  $('tg-presentasi').classList.toggle('active',m==='presentasi');
+}
+function geserLab(v){
+  v=+v;const balok=$('balok'),st=$('labstatus');
+  if(v<1000){balok.style.top=(8+ (v/1000)*34)+'px';st.textContent=v+' kg/m³ — balok terapung 🎈'}
+  else if(v===1000){balok.style.top='46px';st.textContent=v+' kg/m³ — balok melayang ⚖️'}
+  else{balok.style.top='78px';st.textContent=v+' kg/m³ — balok tenggelam ⬇️'}
+}
+function jawab(btn,benar){
+  document.querySelectorAll('.sopt').forEach(b=>b.classList.remove('right','wrong'));
+  btn.classList.add(benar?'right':'wrong');
+  const f=$('feedback');f.className='feedback on '+(benar?'ok':'no');
+  f.innerHTML=benar?'🎉 <b>Betul!</b> Massa jenis balok lebih kecil dari air, jadi balok terapung.'
+                    :'Belum tepat. Ingat: bandingkan massa jenis balok dengan massa jenis air (1.000 kg/m³). Coba lagi, ya!';
+}
+
+/* Bagikan */
+function pilihKelas(el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');$('kelas-terpilih').textContent=el.textContent;
+}
+function bagikan(){
+  $('share-form').style.display='none';$('share-done').style.display='';
+  window.scrollTo({top:0});toast('Modul sudah dibagikan. Siswa bisa langsung membukanya.');
+}
+function salin(id,msg){
+  const el=$(id);el.select();
+  if(navigator.clipboard)navigator.clipboard.writeText(el.value).catch(()=>{});
+  toast(msg);
+}
+function salinKode(){
+  if(navigator.clipboard)navigator.clipboard.writeText('KAPAL8').catch(()=>{});
+  toast('Kode KAPAL8 tersalin.');
+}
+
+renderBagian();
+const awal=location.hash.replace('#','');
+if(['beranda','buat','editor','siswa','bagikan','kelas','bantuan'].includes(awal))go(awal);
+</script>
+</body>
+</html>
