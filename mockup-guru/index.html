@@ -110,10 +110,10 @@ label.flabel:first-of-type{margin-top:0}
 .bitem b{display:block;font-size:1rem;line-height:1.35}
 .bitem small{color:var(--muted)}
 .addbagian{width:100%;margin-top:10px}
-.doc{padding:clamp(18px,4vw,36px)}
+.doc{padding:clamp(18px,4vw,36px);display:grid;min-width:0;gap:16px;align-content:start}
 .doc .kicker{color:var(--brand-dark);font-weight:700;font-size:.95rem;letter-spacing:.02em}
-.doc h2[contenteditable]{font-size:1.55rem;line-height:1.3;margin:6px 0 14px;border-radius:8px;padding:2px 6px;margin-left:-6px}
-.doc p[contenteditable]{font-size:1.08rem;margin-bottom:14px;border-radius:8px;padding:2px 6px;margin-left:-6px}
+.doc h2[contenteditable]{font-size:1.55rem;line-height:1.3;margin:0;border-radius:8px;padding:2px 6px;margin-left:-6px}
+.doc p[contenteditable]{font-size:1.08rem;margin:0;border-radius:8px;padding:2px 6px;margin-left:-6px}
 [contenteditable]:hover{background:#f3f6fd}
 [contenteditable]:focus{background:#fff;outline:2px solid #bfdbfe}
 .callout{background:var(--amber-soft);border-left:6px solid #f59e0b;border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem}
@@ -204,6 +204,61 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .mocknote{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:.98rem}
 
+
+/* ---------- Elemen terpilih & panel Atur Isi Ini ---------- */
+.el{position:relative;min-width:0;border-radius:14px;cursor:pointer}
+.el:hover{box-shadow:0 0 0 2px #c3d4f7}
+.el.sel{box-shadow:0 0 0 3px var(--brand)}
+.el.sel::before{content:attr(data-nama);position:absolute;top:-14px;left:10px;background:var(--brand);color:#fff;font-size:.85rem;font-weight:700;padding:3px 12px;border-radius:999px;z-index:3}
+.el .ket{color:var(--muted);font-size:.95rem;text-align:center;margin-top:8px}
+.el .media{border-radius:14px;display:grid;place-items:center;text-align:center;padding:26px 16px}
+.el .media .ic{font-size:3rem}
+.el .media b{display:block;font-size:1.08rem;margin-top:6px}
+.el .media small{color:var(--muted)}
+.edgrid.has-panel{grid-template-columns:230px minmax(0,1fr) 302px}
+.panel{padding:18px;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+.panel .phead{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
+.panel h3{font-size:1.18rem;line-height:1.3}
+.panel .pname{color:var(--brand-dark);font-weight:700}
+.panel .close{margin-left:auto;width:48px;height:48px;flex:0 0 48px;border-radius:12px;background:var(--bg);font-size:1.2rem}
+.panel .phint{color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.setgroup{border-top:1px solid var(--line);padding:14px 0 4px}
+.setgroup>label{display:block;font-weight:700;margin-bottom:10px}
+.setgroup .note{color:var(--muted);font-size:.92rem;margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:50px;padding:9px 16px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:1rem;background:#fff}
+.seg button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:50px;height:50px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.sw.on{box-shadow:0 0 0 3px var(--brand)}
+.yatidak{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;text-align:left;font-size:1.03rem;font-weight:600}
+.yatidak .track{margin-left:auto;width:62px;height:36px;flex:0 0 62px;border-radius:999px;background:#cbd5e1;position:relative;transition:.2s}
+.yatidak .track::after{content:'';position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.yatidak.on .track{background:var(--green)}
+.yatidak.on .track::after{left:30px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:52px;height:52px;flex:0 0 52px;border:2px solid var(--line);border-radius:14px;font-size:1.5rem;font-weight:700;background:#fff}
+.stepper b{font-size:1.15rem;min-width:64px;text-align:center}
+.panel .pinput{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:1.05rem}
+.panel .pactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.panel .pactions .btn{min-height:54px;padding:10px 8px;font-size:1rem}
+.btn.danger{background:#fef2f2;color:#b91c1c;box-shadow:none;border:1.5px solid #fecaca}
+/* Tabel */
+.tblwrap{overflow-x:auto;max-width:100%;border-radius:12px}
+table.isi-tabel{border-collapse:collapse;width:100%;font-size:1.05rem;background:#fff}
+table.isi-tabel th,table.isi-tabel td{padding:12px 14px;min-width:82px}
+table.isi-tabel.gaya-bergaris th,table.isi-tabel.gaya-bergaris td{border:1.5px solid #cbd5e1}
+table.isi-tabel.gaya-berwarna th{background:var(--brand);color:#fff}
+table.isi-tabel.gaya-berwarna td{border:1.5px solid #dbeafe}
+table.isi-tabel.gaya-berwarna tr:nth-child(even) td{background:#eff6ff}
+table.isi-tabel th.judul{background:#e8effd;color:var(--brand-dark)}
+table.isi-tabel [contenteditable]:hover{background:#f3f6fd}
+@media(max-width:1180px){
+  .edgrid.has-panel{grid-template-columns:230px minmax(0,1fr)}
+  .panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;border-radius:22px 22px 0 0;max-height:72vh;box-shadow:0 -8px 34px rgba(28,36,52,.25)}
+}
+@media(max-width:820px){ .edgrid.has-panel{grid-template-columns:1fr} }
+
 /* ---------- HP ---------- */
 @media(max-width:820px){
   .side{display:none}
@@ -232,7 +287,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
   <aside class="side">
     <div class="logo"><div class="mark">📘</div><div><b>eModul Studio</b><small>Untuk Bapak/Ibu Guru</small></div></div>
     <button class="navbtn active" data-nav="beranda"><span class="ic">📚</span>Modul Saya</button>
-    <button class="navbtn" data-nav="kelas"><span class="ic">👩‍🏫</span>Kelas</button>
     <button class="navbtn" data-nav="bantuan"><span class="ic">💬</span>Bantuan</button>
     <div class="who"><div class="avatar">MF</div><div><b>Pak Fariq</b><small>Guru IPA • SMP Al Abidin</small></div></div>
   </aside>
@@ -335,7 +389,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
         <button class="btn green" onclick="go('bagikan')">Bagikan ke Kelas</button>
       </div>
       <button class="btn ghost only-mobile" style="width:100%;margin-bottom:14px" onclick="document.getElementById('bagianbox').classList.toggle('open')">☰ Daftar Bagian (6 bagian)</button>
-      <div class="edgrid">
+      <div class="edgrid" id="edgrid">
         <aside class="card bagianbox" id="bagianbox">
           <h3>Isi modul ini</h3>
           <p class="small">Siswa membaca dari atas ke bawah, satu bagian setiap layar.</p>
@@ -345,28 +399,72 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
 
         <article class="card doc" id="doc">
           <div class="kicker" id="d-kicker">BAGIAN 3 DARI 6 • PRAKTIKUM</div>
-          <h2 contenteditable="true" oninput="sentuh()">Coba Sendiri: Mana yang Terapung?</h2>
-          <p contenteditable="true" oninput="sentuh()">Geser pengatur di bawah ini, lalu perhatikan baloknya. Kayu terapung, batu tenggelam. Menurutmu, apa yang membedakannya?</p>
-          <div class="labbox">
-            <div class="ic">🧪</div>
-            <b>Lab Virtual: Massa Jenis Balok</b>
-            <p style="color:var(--muted)">Siswa bisa menggeser dan mencoba sendiri di HP mereka.</p>
+          <div class="el" data-jenis="teks" data-nama="✍️ Teks Judul" data-ukuran="judul">
+            <h2 contenteditable="true" oninput="sentuh()">Coba Sendiri: Mana yang Terapung?</h2>
           </div>
-          <div class="callout"><b>⭐ Kotak Penting:</b> Benda terapung bila massa jenisnya lebih kecil daripada massa jenis air.</div>
-
-          <div class="quizbox">
-            <div class="tag">❓ SOAL PILIHAN GANDA</div>
-            <h4 contenteditable="true" oninput="sentuh()">Sebuah balok bermassa jenis 600 kg/m³ dimasukkan ke air. Balok itu akan…</h4>
-            <label class="opt correct"><input type="checkbox" checked onchange="centang(this)">Terapung<span class="mark">✓ Jawaban benar</span></label>
-            <label class="opt"><input type="checkbox" onchange="centang(this)">Melayang di tengah air<span class="mark">✓ Jawaban benar</span></label>
-            <label class="opt"><input type="checkbox" onchange="centang(this)">Tenggelam ke dasar<span class="mark">✓ Jawaban benar</span></label>
-            <p class="quiznote">☑ Centang jawaban yang benar. Siswa baru melihat kunci setelah menjawab.</p>
+          <div class="el" data-jenis="teks" data-nama="✍️ Teks" data-ukuran="sedang">
+            <p contenteditable="true" oninput="sentuh()">Geser pengatur di bawah ini, lalu perhatikan baloknya. Kayu terapung, batu tenggelam. Menurutmu, apa yang membedakannya? <b>Klik isi mana pun untuk mengaturnya.</b></p>
           </div>
-
-          <div id="tambahan"></div>
+          <div class="el" data-jenis="gambar" data-nama="🖼️ Gambar" data-ukuran="penuh" data-posisi="tengah" data-gambar="0">
+            <figure>
+              <div class="media" style="background:linear-gradient(160deg,#bae6fd,#e0f2fe)"><div><span class="ic">🚢</span><b>Kapal besi terapung di laut</b><small>Foto contoh — bisa diganti</small></div></div>
+              <figcaption class="ket">Kapal besi terapung karena bentuk lambungnya lebar.</figcaption>
+            </figure>
+          </div>
+          <div class="el" data-jenis="lab" data-nama="🧪 Lab Virtual">
+            <div class="labbox" style="margin:0">
+              <div class="ic">🧪</div>
+              <b class="labjudul">Lab Virtual: Massa Jenis Balok</b>
+              <p class="labpetunjuk" style="color:var(--muted)">Siswa bisa menggeser dan mencoba sendiri di HP mereka.</p>
+            </div>
+          </div>
+          <div class="el" data-jenis="tabel" data-nama="▦ Tabel" data-gaya="berwarna" data-judul="ya" data-rata="kiri">
+            <div class="tblwrap"><table class="isi-tabel gaya-berwarna">
+              <tr><th class="judul" contenteditable="true" oninput="sentuh()">Benda</th><th class="judul" contenteditable="true" oninput="sentuh()">Massa jenis</th><th class="judul" contenteditable="true" oninput="sentuh()">Di dalam air</th></tr>
+              <tr><td contenteditable="true" oninput="sentuh()">Kayu</td><td contenteditable="true" oninput="sentuh()">600 kg/m³</td><td contenteditable="true" oninput="sentuh()">Terapung</td></tr>
+              <tr><td contenteditable="true" oninput="sentuh()">Es</td><td contenteditable="true" oninput="sentuh()">920 kg/m³</td><td contenteditable="true" oninput="sentuh()">Terapung</td></tr>
+              <tr><td contenteditable="true" oninput="sentuh()">Batu</td><td contenteditable="true" oninput="sentuh()">1.800 kg/m³</td><td contenteditable="true" oninput="sentuh()">Tenggelam</td></tr>
+            </table></div>
+            <p class="ket">Klik selnya untuk mengubah isi tabel.</p>
+          </div>
+          <div class="el" data-jenis="kotak" data-nama="⭐ Kotak Penting" data-warna="kuning">
+            <div class="callout" style="margin:0"><b class="kotakjudul">⭐ Kotak Penting:</b> <span contenteditable="true" oninput="sentuh()">Benda terapung bila massa jenisnya lebih kecil daripada massa jenis air.</span></div>
+          </div>
+          <div class="el" data-jenis="video" data-nama="▶️ Video" data-ukuran="penuh" data-otomatis="tidak">
+            <figure>
+              <div class="media" style="background:#10203f;color:#fff"><div><span class="ic">▶️</span><b>Video: Mengapa Kapal Tidak Tenggelam?</b><small style="color:#bfdbfe">Durasi 3 menit</small></div></div>
+              <figcaption class="ket">Tonton dulu, baru lanjut ke lab virtual.</figcaption>
+            </figure>
+          </div>
+          <div class="el" data-jenis="soal" data-nama="❓ Soal" data-poin="10" data-pembahasan="ya" data-acak="tidak" data-jenis-soal="satu">
+            <div class="quizbox" style="margin:0">
+              <div class="tag">❓ SOAL PILIHAN GANDA • <span class="poin">10 poin</span></div>
+              <h4 contenteditable="true" oninput="sentuh()">Sebuah balok bermassa jenis 600 kg/m³ dimasukkan ke air. Balok itu akan…</h4>
+              <div class="opts">
+              <label class="opt correct"><input type="checkbox" checked onchange="centang(this)">Terapung<span class="mark">✓ Jawaban benar</span></label>
+              <label class="opt"><input type="checkbox" onchange="centang(this)">Melayang di tengah air<span class="mark">✓ Jawaban benar</span></label>
+              <label class="opt"><input type="checkbox" onchange="centang(this)">Tenggelam ke dasar<span class="mark">✓ Jawaban benar</span></label>
+              </div>
+              <p class="quiznote">☑ Centang jawaban yang benar. Siswa baru melihat kunci setelah menjawab.</p>
+            </div>
+          </div>
+          <div id="tambahan" style="display:grid;gap:16px"></div>
           <div class="hintbox"><span>💡</span><p>Bagian ini sudah cukup panjang untuk satu layar HP. Bila mau menambah materi baru, lebih baik buat <b>bagian baru</b> supaya siswa tidak lelah menggulir.</p></div>
           <button class="addisi" onclick="bukaSheet()">＋ Tambah Isi</button>
         </article>
+
+        <aside class="card panel" id="panel" style="display:none" aria-label="Atur isi ini">
+          <div class="phead">
+            <div><h3>Atur Isi Ini</h3><div class="pname" id="panel-nama"></div></div>
+            <button class="close" onclick="tutupPanel()" aria-label="Tutup pengaturan">✕</button>
+          </div>
+          <p class="phint">Ubah seperlunya — hasilnya langsung terlihat dan tersimpan otomatis.</p>
+          <div id="panel-isi"></div>
+          <div class="pactions">
+            <button class="btn soft" onclick="duplikatIsi()">⧉ Duplikat</button>
+            <button class="btn danger" onclick="hapusIsi()">🗑️ Hapus Isi</button>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -450,18 +548,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
       </div>
     </section>
 
-    <!-- ============ KELAS ============ -->
-    <section class="screen" id="scr-kelas">
-      <h1>Kelas Saya</h1>
-      <p class="sub">Lihat modul apa saja yang sudah diterima tiap kelas.</p>
-      <div class="classgrid">
-        <button class="card classcard" onclick="go('bagikan')"><div class="ic">🧑‍🎓</div><h3>Kelas 8A</h3><p>32 siswa • 3 modul dibagikan</p></button>
-        <button class="card classcard" onclick="go('bagikan')"><div class="ic">🧑‍🎓</div><h3>Kelas 8B</h3><p>30 siswa • 3 modul dibagikan</p></button>
-        <button class="card classcard" onclick="go('bagikan')"><div class="ic">🧑‍🎓</div><h3>Kelas 8C</h3><p>31 siswa • 2 modul dibagikan</p></button>
-        <button class="card classcard" onclick="toast('Di tampilan sungguhan, di sini Bapak/Ibu menambah kelas baru.')"><div class="ic">➕</div><h3>Tambah Kelas</h3><p>Buat kelas baru dalam semenit</p></button>
-      </div>
-    </section>
-
     <!-- ============ BANTUAN ============ -->
     <section class="screen" id="scr-bantuan">
       <h1>Bantuan</h1>
@@ -480,7 +566,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
 <!-- Menu bawah (HP) -->
 <nav class="bottomnav">
   <button data-nav="beranda" class="active"><span class="ic">📚</span>Modul Saya</button>
-  <button data-nav="kelas"><span class="ic">👩‍🏫</span>Kelas</button>
   <button data-nav="bantuan"><span class="ic">💬</span>Bantuan</button>
 </nav>
 
@@ -493,6 +578,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
       <button class="isi" onclick="tambahIsi('teks')"><span class="ic">✍️</span><span><b>Teks</b><small>Paragraf penjelasan</small></span></button>
       <button class="isi" onclick="tambahIsi('gambar')"><span class="ic">🖼️</span><span><b>Gambar</b><small>Foto atau ilustrasi</small></span></button>
       <button class="isi" onclick="tambahIsi('video')"><span class="ic">▶️</span><span><b>Video</b><small>Dari YouTube atau berkas</small></span></button>
+      <button class="isi" onclick="tambahIsi('tabel')"><span class="ic">▦</span><span><b>Tabel</b><small>Baris dan kolom, bisa diatur</small></span></button>
       <button class="isi" onclick="tambahIsi('soal')"><span class="ic">❓</span><span><b>Soal Pilihan Ganda</b><small>Centang jawaban benarnya</small></span></button>
       <button class="isi" onclick="tambahIsi('lab')"><span class="ic">🧪</span><span><b>Lab Virtual</b><small>Siswa mencoba sendiri</small></span></button>
       <button class="isi" onclick="tambahIsi('kotak')"><span class="ic">⭐</span><span><b>Kotak Penting</b><small>Untuk hal yang wajib diingat</small></span></button>
@@ -510,8 +596,9 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');c
 function go(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $('scr-'+name).classList.add('on');
-  const navName=['beranda','kelas','bantuan'].includes(name)?name:'beranda';
+  const navName=['beranda','bantuan'].includes(name)?name:'beranda';
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===navName));
+  document.querySelector('.main').style.maxWidth=name==='editor'?'1420px':'1060px';
   window.scrollTo({top:0});
   history.replaceState(null,'','#'+name);
 }
@@ -578,29 +665,243 @@ function centang(cb){
 function bukaSheet(){$('sheet').classList.add('on')}
 function tutupSheet(){$('sheet').classList.remove('on')}
 const isiBaru={
-  teks:'<p contenteditable="true" oninput="sentuh()">Tulis penjelasan di sini. Klik teks ini lalu ketik seperti di Word.</p>',
-  gambar:'<div class="labbox"><div class="ic">🖼️</div><b>Gambar</b><p style="color:var(--muted)">Di tampilan sungguhan, Bapak/Ibu memilih foto dari HP/komputer.</p></div>',
-  video:'<div class="labbox"><div class="ic">▶️</div><b>Video</b><p style="color:var(--muted)">Tempel tautan YouTube, videonya langsung tampil di sini.</p></div>',
-  soal:`<div class="quizbox"><div class="tag">❓ SOAL PILIHAN GANDA</div>
-        <h4 contenteditable="true" oninput="sentuh()">Tulis pertanyaannya di sini…</h4>
-        <label class="opt"><input type="checkbox" onchange="centang(this)">Pilihan A<span class="mark">✓ Jawaban benar</span></label>
-        <label class="opt"><input type="checkbox" onchange="centang(this)">Pilihan B<span class="mark">✓ Jawaban benar</span></label>
-        <p class="quiznote">☑ Centang jawaban yang benar.</p></div>`,
-  lab:'<div class="labbox"><div class="ic">🧪</div><b>Lab Virtual</b><p style="color:var(--muted)">Pilih percobaannya, siswa bisa mencoba sendiri.</p></div>',
-  kotak:'<div class="callout"><b>⭐ Kotak Penting:</b> <span contenteditable="true" oninput="sentuh()">tulis hal yang wajib diingat siswa di sini.</span></div>',
+  teks:'<div class="el" data-jenis="teks" data-nama="✍️ Teks" data-ukuran="sedang"><p contenteditable="true" oninput="sentuh()">Tulis penjelasan di sini. Klik teks ini lalu ketik seperti di Word.</p></div>',
+  gambar:'<div class="el" data-jenis="gambar" data-nama="🖼️ Gambar" data-ukuran="penuh" data-posisi="tengah" data-gambar="0"><figure><div class="media" style="background:linear-gradient(160deg,#bae6fd,#e0f2fe)"><div><span class="ic">🚢</span><b>Kapal besi terapung di laut</b><small>Foto contoh — bisa diganti</small></div></div><figcaption class="ket">Tulis keterangan gambar di pengaturan.</figcaption></figure></div>',
+  video:'<div class="el" data-jenis="video" data-nama="▶️ Video" data-ukuran="penuh" data-otomatis="tidak"><figure><div class="media" style="background:#10203f;color:#fff"><div><span class="ic">▶️</span><b>Video pembelajaran</b><small style="color:#bfdbfe">Tempel tautan YouTube di tampilan sungguhan</small></div></div><figcaption class="ket">Keterangan video.</figcaption></figure></div>',
+  tabel:'<div class="el" data-jenis="tabel" data-nama="▦ Tabel" data-gaya="bergaris" data-judul="ya" data-rata="kiri"><div class="tblwrap"><table class="isi-tabel gaya-bergaris"><tr><th class="judul" contenteditable="true" oninput="sentuh()">Judul 1</th><th class="judul" contenteditable="true" oninput="sentuh()">Judul 2</th></tr><tr><td contenteditable="true" oninput="sentuh()">Isi sel</td><td contenteditable="true" oninput="sentuh()">Isi sel</td></tr><tr><td contenteditable="true" oninput="sentuh()">Isi sel</td><td contenteditable="true" oninput="sentuh()">Isi sel</td></tr></table></div><p class="ket">Klik selnya untuk mengubah isi tabel.</p></div>',
+  soal:'<div class="el" data-jenis="soal" data-nama="❓ Soal" data-poin="10" data-pembahasan="ya" data-acak="tidak" data-jenis-soal="satu"><div class="quizbox" style="margin:0"><div class="tag">❓ SOAL PILIHAN GANDA • <span class="poin">10 poin</span></div><h4 contenteditable="true" oninput="sentuh()">Tulis pertanyaannya di sini…</h4><div class="opts"><label class="opt"><input type="checkbox" onchange="centang(this)">Pilihan A<span class="mark">✓ Jawaban benar</span></label><label class="opt"><input type="checkbox" onchange="centang(this)">Pilihan B<span class="mark">✓ Jawaban benar</span></label></div><p class="quiznote">☑ Centang jawaban yang benar.</p></div></div>',
+  lab:'<div class="el" data-jenis="lab" data-nama="🧪 Lab Virtual"><div class="labbox" style="margin:0"><div class="ic">🧪</div><b class="labjudul">Lab Virtual</b><p class="labpetunjuk" style="color:var(--muted)">Siswa bisa mencoba sendiri di HP mereka.</p></div></div>',
+  kotak:'<div class="el" data-jenis="kotak" data-nama="⭐ Kotak Penting" data-warna="kuning"><div class="callout" style="margin:0"><b class="kotakjudul">⭐ Kotak Penting:</b> <span contenteditable="true" oninput="sentuh()">tulis hal yang wajib diingat siswa di sini.</span></div></div>',
 };
 let riwayat=[];
 function tambahIsi(jenis){
   tutupSheet();
   const wrap=document.createElement('div');wrap.innerHTML=isiBaru[jenis];
-  const node=wrap.firstElementChild;$('tambahan').appendChild(node);riwayat.push(node);
-  sentuh();node.scrollIntoView({behavior:'smooth',block:'center'});
-  toast('Sudah ditambahkan. Tekan ↩ Urungkan bila tidak jadi.');
+  const node=wrap.firstElementChild;$('tambahan').appendChild(node);
+  riwayat.push({aksi:'tambah',node});sentuh();pilihIsi(node);
+  node.scrollIntoView({behavior:'smooth',block:'center'});
+  toast('Sudah ditambahkan. Pengaturannya ada di panel “Atur Isi Ini”.');
 }
 function undo(){
-  const node=riwayat.pop();
-  if(node){node.remove();sentuh();toast('Sudah diurungkan. Tenang, tidak ada yang rusak.')}
-  else toast('Belum ada perubahan yang perlu diurungkan.');
+  const h=riwayat.pop();
+  if(!h){toast('Belum ada perubahan yang perlu diurungkan.');return}
+  if(h.aksi==='tambah')h.node.remove();
+  if(h.aksi==='hapus')h.parent.insertBefore(h.node,h.next);
+  sentuh();toast('Sudah diurungkan. Tenang, tidak ada yang rusak.');
+}
+
+/* ---------- Panel Atur Isi Ini ---------- */
+let sel=null;
+const WARNA_TEKS=[['#1c2434','Hitam'],['#1d4ed8','Biru'],['#15803d','Hijau'],['#b45309','Cokelat'],['#b91c1c','Merah'],['#7c3aed','Ungu']];
+const GAMBAR_CONTOH=[
+  ['🚢','Kapal besi terapung di laut','linear-gradient(160deg,#bae6fd,#e0f2fe)'],
+  ['⚓','Paku besi tenggelam','linear-gradient(160deg,#e2e8f0,#f1f5f9)'],
+  ['🧊','Es terapung di air','linear-gradient(160deg,#cffafe,#ecfeff)'],
+  ['🪵','Kayu terapung','linear-gradient(160deg,#fde68a,#fef3c7)'],
+];
+function seg(label,opsi,aktif,fn){
+  return `<div class="setgroup"><label>${label}</label><div class="seg">`+
+    opsi.map(o=>`<button class="${o[0]===aktif?'on':''}" onclick="${fn}('${o[0]}')">${o[1]}</button>`).join('')+`</div></div>`;
+}
+function yatidak(label,aktif,fn,note){
+  return `<div class="setgroup"><button class="yatidak ${aktif==='ya'?'on':''}" onclick="${fn}()">${label}<span class="track"></span></button>${note?`<p class="note">${note}</p>`:''}</div>`;
+}
+function pilihIsi(el){
+  document.querySelectorAll('.el.sel').forEach(e=>e.classList.remove('sel'));
+  sel=el;el.classList.add('sel');
+  $('panel').style.display='';$('edgrid').classList.add('has-panel');
+  $('panel-nama').textContent=el.dataset.nama;
+  renderPanel();
+}
+function tutupPanel(){
+  if(sel)sel.classList.remove('sel');sel=null;
+  $('panel').style.display='none';$('edgrid').classList.remove('has-panel');
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('#doc .el');
+  if(el&&el!==sel)pilihIsi(el);
+});
+function renderPanel(){
+  if(!sel)return;
+  const j=sel.dataset.jenis;let h='';
+  if(j==='teks'){
+    const t=sel.querySelector('[contenteditable]');
+    h+=seg('Ukuran huruf',[['kecil','Kecil'],['sedang','Sedang'],['besar','Besar'],['judul','Judul']],sel.dataset.ukuran,'aturUkuranTeks');
+    h+=`<div class="setgroup"><label>Gaya huruf</label><div class="seg">
+      <button class="${t.style.fontWeight==='700'?'on':''}" onclick="aturTebal()"><b>Tebal</b></button>
+      <button class="${t.style.fontStyle==='italic'?'on':''}" onclick="aturMiring()"><i>Miring</i></button></div></div>`;
+    h+=`<div class="setgroup"><label>Warna huruf</label><div class="swatches">`+
+      WARNA_TEKS.map(w=>`<button class="sw ${(t.style.color&&rgbKeHex(t.style.color)===w[0])?'on':''}" style="background:${w[0]}" title="${w[1]}" aria-label="Warna ${w[1]}" onclick="aturWarnaTeks('${w[0]}')"></button>`).join('')+`</div></div>`;
+    h+=seg('Letak teks',[['left','Rata kiri'],['center','Di tengah']],t.style.textAlign||'left','aturRataTeks');
+    h+=yatidak('Beri latar sorot kuning',t.style.background?'ya':'tidak','aturSorot');
+  }
+  if(j==='gambar'||j==='video'){
+    h+=seg(j==='gambar'?'Ukuran gambar':'Ukuran tampilan video',[['kecil','Kecil'],['sedang','Sedang'],['penuh','Sepenuh halaman']],sel.dataset.ukuran,'aturUkuranMedia');
+    if(j==='gambar'){
+      h+=seg('Posisi gambar',[['kiri','Di kiri'],['tengah','Di tengah']],sel.dataset.posisi,'aturPosisiMedia');
+      h+=`<div class="setgroup"><button class="btn soft" style="width:100%" onclick="gantiGambar()">🖼️ Ganti Gambar</button>
+          <p class="note">Di tampilan sungguhan, Bapak/Ibu memilih foto dari HP/komputer.</p></div>`;
+    }else{
+      h+=yatidak('Putar otomatis saat dibuka',sel.dataset.otomatis,'aturOtomatis','Sebaiknya tidak, supaya siswa membaca dulu dan hemat kuota.');
+    }
+    const ket=sel.querySelector('.ket');
+    h+=`<div class="setgroup"><label>Keterangan di bawah ${j}</label>
+        <input class="pinput" value="${ket?ket.textContent.replace(/"/g,'&quot;'):''}" oninput="aturKeterangan(this.value)" placeholder="Tulis keterangan singkat…"></div>`;
+  }
+  if(j==='tabel'){
+    const tb=sel.querySelector('table');
+    h+=`<div class="setgroup"><label>Jumlah baris</label><div class="stepper">
+        <button onclick="aturBaris(-1)" aria-label="Kurangi baris">−</button><b>${tb.rows.length} baris</b>
+        <button onclick="aturBaris(1)" aria-label="Tambah baris">＋</button></div></div>`;
+    h+=`<div class="setgroup"><label>Jumlah kolom</label><div class="stepper">
+        <button onclick="aturKolom(-1)" aria-label="Kurangi kolom">−</button><b>${tb.rows[0].cells.length} kolom</b>
+        <button onclick="aturKolom(1)" aria-label="Tambah kolom">＋</button></div></div>`;
+    h+=yatidak('Baris pertama sebagai judul',sel.dataset.judul,'aturJudulTabel');
+    h+=seg('Gaya tabel',[['polos','Polos'],['bergaris','Bergaris'],['berwarna','Berwarna']],sel.dataset.gaya,'aturGayaTabel');
+    h+=seg('Letak isi sel',[['left','Rata kiri'],['center','Di tengah']],sel.dataset.rata==='center'?'center':'left','aturRataTabel');
+    h+=`<div class="setgroup"><p class="note">Isi sel diubah langsung di tabelnya — klik sel lalu ketik.</p></div>`;
+  }
+  if(j==='soal'){
+    h+=seg('Jenis soal',[['satu','Satu jawaban'],['banyak','Bisa banyak jawaban']],sel.dataset.jenisSoal,'aturJenisSoal');
+    h+=seg('Poin soal ini',[['5','5 poin'],['10','10 poin'],['20','20 poin']],sel.dataset.poin,'aturPoin');
+    h+=yatidak('Pembahasan tampil setelah menjawab',sel.dataset.pembahasan,'aturPembahasan');
+    h+=yatidak('Acak urutan pilihan untuk tiap siswa',sel.dataset.acak,'aturAcak','Membantu mencegah siswa mencontek urutan jawaban teman.');
+  }
+  if(j==='lab'){
+    const judul=sel.querySelector('.labjudul');
+    h+=`<div class="setgroup"><label>Judul lab</label>
+        <input class="pinput" value="${judul.textContent.replace(/"/g,'&quot;')}" oninput="aturJudulLab(this.value)"></div>`;
+    h+=yatidak('Tampilkan petunjuk untuk siswa',sel.querySelector('.labpetunjuk').style.display==='none'?'tidak':'ya','aturPetunjukLab');
+  }
+  if(j==='kotak'){
+    const judul=sel.querySelector('.kotakjudul');
+    h+=`<div class="setgroup"><label>Judul kotak</label>
+        <input class="pinput" value="${judul.textContent.replace(/:$/,'').replace(/"/g,'&quot;')}" oninput="aturJudulKotak(this.value)"></div>`;
+    h+=seg('Warna kotak',[['kuning','🟡 Kuning'],['hijau','🟢 Hijau'],['biru','🔵 Biru'],['merah','🔴 Merah']],sel.dataset.warna,'aturWarnaKotak');
+    h+=yatidak('Tampilkan petunjuk kecil di bawah kotak',sel.dataset.petunjuk==='ya'?'ya':'tidak','aturPetunjukKotak');
+  }
+  $('panel-isi').innerHTML=h;
+}
+function rgbKeHex(rgb){
+  const m=rgb.match(/\d+/g);if(!m)return '';
+  return '#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('');
+}
+function selesaiAtur(){sentuh();renderPanel()}
+/* Teks */
+function aturUkuranTeks(u){
+  sel.dataset.ukuran=u;const t=sel.querySelector('[contenteditable]');
+  t.style.fontSize={kecil:'1rem',sedang:'1.12rem',besar:'1.35rem',judul:'1.6rem'}[u];
+  t.style.fontWeight=u==='judul'?'800':t.style.fontWeight;selesaiAtur();
+}
+function aturTebal(){const t=sel.querySelector('[contenteditable]');t.style.fontWeight=t.style.fontWeight==='700'?'':'700';selesaiAtur()}
+function aturMiring(){const t=sel.querySelector('[contenteditable]');t.style.fontStyle=t.style.fontStyle==='italic'?'':'italic';selesaiAtur()}
+function aturWarnaTeks(w){sel.querySelector('[contenteditable]').style.color=w;selesaiAtur()}
+function aturRataTeks(r){sel.querySelector('[contenteditable]').style.textAlign=r;selesaiAtur()}
+function aturSorot(){const t=sel.querySelector('[contenteditable]');t.style.background=t.style.background?'':'#fef08a';t.style.borderRadius='8px';selesaiAtur()}
+/* Gambar & video */
+function aturUkuranMedia(u){
+  sel.dataset.ukuran=u;const f=sel.querySelector('figure');
+  f.style.width={kecil:'45%',sedang:'70%',penuh:'100%'}[u];
+  if(sel.dataset.posisi!=='kiri')f.style.margin='0 auto';selesaiAtur();
+}
+function aturPosisiMedia(p){
+  sel.dataset.posisi=p;const f=sel.querySelector('figure');
+  f.style.margin=p==='tengah'?'0 auto':'0';selesaiAtur();
+}
+function gantiGambar(){
+  const i=(+sel.dataset.gambar+1)%GAMBAR_CONTOH.length;sel.dataset.gambar=i;
+  const m=sel.querySelector('.media');
+  m.style.background=GAMBAR_CONTOH[i][2];
+  m.querySelector('.ic').textContent=GAMBAR_CONTOH[i][0];
+  m.querySelector('b').textContent=GAMBAR_CONTOH[i][1];
+  selesaiAtur();toast('Gambar diganti: '+GAMBAR_CONTOH[i][1]);
+}
+function aturOtomatis(){
+  sel.dataset.otomatis=sel.dataset.otomatis==='ya'?'tidak':'ya';selesaiAtur();
+  toast(sel.dataset.otomatis==='ya'?'Video akan berputar sendiri saat bagian ini dibuka.':'Video hanya berputar bila siswa menekannya.');
+}
+function aturKeterangan(v){const k=sel.querySelector('.ket');if(k)k.textContent=v;sentuh()}
+/* Tabel */
+function aturBaris(d){
+  const tb=sel.querySelector('table');
+  if(d>0){const tr=tb.insertRow();for(let i=0;i<tb.rows[0].cells.length;i++){const td=tr.insertCell();td.contentEditable='true';td.textContent='Isi sel';td.oninput=sentuh}}
+  else if(tb.rows.length>1)tb.deleteRow(tb.rows.length-1);
+  else{toast('Tabel paling sedikit satu baris.');return}
+  selesaiAtur();
+}
+function aturKolom(d){
+  const tb=sel.querySelector('table');
+  if(d>0){[...tb.rows].forEach((tr,i)=>{const c=document.createElement(i===0&&sel.dataset.judul==='ya'?'th':'td');c.contentEditable='true';c.textContent=i===0?'Judul baru':'Isi sel';if(i===0)c.className='judul';c.oninput=sentuh;tr.appendChild(c)})}
+  else if(tb.rows[0].cells.length>1)[...tb.rows].forEach(tr=>tr.deleteCell(tr.cells.length-1));
+  else{toast('Tabel paling sedikit satu kolom.');return}
+  selesaiAtur();
+}
+function aturJudulTabel(){
+  sel.dataset.judul=sel.dataset.judul==='ya'?'tidak':'ya';
+  sel.querySelectorAll('table tr:first-child th, table tr:first-child td').forEach(c=>c.classList.toggle('judul',sel.dataset.judul==='ya'));
+  selesaiAtur();
+}
+function aturGayaTabel(g){
+  sel.dataset.gaya=g;sel.querySelector('table').className='isi-tabel gaya-'+g;selesaiAtur();
+}
+function aturRataTabel(r){
+  sel.dataset.rata=r;
+  sel.querySelectorAll('th,td').forEach(c=>c.style.textAlign=r);selesaiAtur();
+}
+/* Soal */
+function aturJenisSoal(j){
+  sel.dataset.jenisSoal=j;selesaiAtur();
+  toast(j==='satu'?'Siswa memilih satu jawaban.':'Siswa boleh mencentang lebih dari satu jawaban.');
+}
+function aturPoin(p){sel.dataset.poin=p;sel.querySelector('.poin').textContent=p+' poin';selesaiAtur()}
+function aturPembahasan(){
+  sel.dataset.pembahasan=sel.dataset.pembahasan==='ya'?'tidak':'ya';selesaiAtur();
+  toast(sel.dataset.pembahasan==='ya'?'Setelah menjawab, siswa melihat pembahasannya.':'Pembahasan tidak ditampilkan ke siswa.');
+}
+function aturAcak(){
+  sel.dataset.acak=sel.dataset.acak==='ya'?'tidak':'ya';
+  if(sel.dataset.acak==='ya'){
+    const box=sel.querySelector('.opts');const opts=[...box.children];
+    opts.sort(()=>Math.random()-.5).forEach(o=>box.appendChild(o));
+    toast('Urutan pilihan diacak untuk tiap siswa. Contoh acakannya seperti ini.');
+  }
+  selesaiAtur();
+}
+/* Lab & kotak */
+function aturJudulLab(v){sel.querySelector('.labjudul').textContent=v;sentuh()}
+function aturPetunjukLab(){
+  const p=sel.querySelector('.labpetunjuk');
+  p.style.display=p.style.display==='none'?'':'none';selesaiAtur();
+}
+function aturJudulKotak(v){sel.querySelector('.kotakjudul').textContent=v+':';sentuh()}
+function aturWarnaKotak(w){
+  sel.dataset.warna=w;const k=sel.querySelector('.callout');
+  const gaya={kuning:['#fdf3e3','#f59e0b','#b45309'],hijau:['#e7f6ec','#22c55e','#15803d'],biru:['#e8effd','#3b82f6','#1d4ed8'],merah:['#fef2f2','#ef4444','#b91c1c']}[w];
+  k.style.background=gaya[0];k.style.borderLeftColor=gaya[1];
+  sel.querySelector('.kotakjudul').style.color=gaya[2];selesaiAtur();
+}
+function aturPetunjukKotak(){
+  sel.dataset.petunjuk=sel.dataset.petunjuk==='ya'?'tidak':'ya';
+  let p=sel.querySelector('.kotak-petunjuk');
+  if(sel.dataset.petunjuk==='ya'&&!p){
+    p=document.createElement('p');p.className='kotak-petunjuk ket';
+    p.textContent='💡 Catat ini di buku tulismu, ya.';sel.appendChild(p);
+  }
+  if(p)p.style.display=sel.dataset.petunjuk==='ya'?'':'none';
+  selesaiAtur();
+}
+/* Duplikat & hapus */
+function duplikatIsi(){
+  if(!sel)return;
+  const salinan=sel.cloneNode(true);salinan.classList.remove('sel');
+  sel.after(salinan);riwayat.push({aksi:'tambah',node:salinan});
+  sentuh();pilihIsi(salinan);toast('Isi diduplikat. Salinannya yang sekarang terpilih.');
+}
+function hapusIsi(){
+  if(!sel)return;
+  riwayat.push({aksi:'hapus',node:sel,parent:sel.parentNode,next:sel.nextSibling});
+  sel.remove();tutupPanel();sentuh();
+  toast('Isi dihapus. Tekan ↩ Urungkan bila tidak jadi.');
 }
 
 /* Siswa */
@@ -645,7 +946,7 @@ function salinKode(){
 
 renderBagian();
 const awal=location.hash.replace('#','');
-if(['beranda','buat','editor','siswa','bagikan','kelas','bantuan'].includes(awal))go(awal);
+if(['beranda','buat','editor','siswa','bagikan','bantuan'].includes(awal))go(awal);
 </script>
 </body>
 </html>
