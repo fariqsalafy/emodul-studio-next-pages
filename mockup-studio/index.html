@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>eModul Studio — Ruang Kerja Guru</title>
+<title>eModul Studio — Editor Modul</title>
 <style>
-:root{--bg:#f3f4f6;--panel:#fff;--panel2:#f9fafb;--line:#e2e5ea;--line2:#d3d8e0;--ink:#171a1f;--mut:#5f6874;--faint:#8a929e;--acc:#0f5e68;--acc-d:#0b4a52;--acc-bg:#e7f1f2;--danger:#b42318;--ok:#067647;--r:6px}
+:root{--bg:#f3f4f6;--panel:#fff;--panel2:#f9fafb;--line:#e2e5ea;--line2:#d3d8e0;--ink:#171a1f;--mut:#5f6874;--faint:#8a929e;--acc:#185abd;--acc-d:#0f4c9c;--acc-bg:#e8f0fb;--word:#2b579a;--ribbon:#f3f2f1;--canvasbg:#e6e6e6;--elhead:#34383c;--danger:#b42318;--ok:#067647;--r:6px}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,[contenteditable]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -117,6 +117,54 @@ hr.sep{border:0;border-top:1px solid var(--line2);margin:14px 0}
 .actrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .abtn{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);border-radius:6px;padding:8px;font-size:13px;font-weight:550;background:#fff}.abtn:hover{background:var(--panel2)}
 .abtn.danger{color:var(--danger);border-color:#f0c6c2}.abtn.danger:hover{background:#fdf1f0}
+
+/* ===== Word titlebar + ribbon ===== */
+.top{height:40px;background:var(--word);color:#fff;border-bottom:0;padding:0 10px}
+.top .back,.top .tbtn{color:#fff}.top .back:hover,.top .tbtn:hover{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
+.top .vdiv{background:rgba(255,255,255,.35)}.doctitle{font-size:13px}.docmeta{color:#cfe0f3}.saved{color:#eaf2fc}.saved .dot{background:#8ee6a8}
+.primary{background:#fff;color:var(--word)}.primary:hover{background:#e8f0fb}
+.ribbon{background:var(--ribbon);border-bottom:1px solid #d2d0ce;position:sticky;top:40px;z-index:55}
+.rtabs{display:flex;gap:2px;padding:0 12px;background:#fff;border-bottom:1px solid #e1dfdd;overflow-x:auto}
+.rtabs button{padding:7px 13px;font-size:13px;color:#323130;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;white-space:nowrap}
+.rtabs button.active{background:var(--ribbon);border-color:#d2d0ce;font-weight:600;color:var(--word)}
+.rbody{display:flex;align-items:stretch;gap:0;padding:6px 10px;min-height:74px;overflow-x:auto}
+.rgroup{display:flex;flex-direction:column;justify-content:space-between;padding:2px 12px;border-right:1px solid #d2d0ce;flex:none}
+.rgroup:last-child{border-right:0}.rrow{display:flex;align-items:center;gap:4px}
+.rlabel{text-align:center;font-size:11px;color:#605e5c;margin-top:4px}
+.rbtn{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px;padding:5px 7px;border-radius:4px;font-size:11.5px;color:#323130;border:1px solid transparent}
+.rbtn:hover{background:#e8f0fb;border-color:#c7dcf5}.rbtn svg.ic{width:20px;height:20px;color:var(--word)}
+.rsmall{display:flex;align-items:center;gap:5px;padding:5px 8px;border-radius:4px;font-size:12.5px;border:1px solid transparent;white-space:nowrap}
+.rsmall:hover{background:#e8f0fb;border-color:#c7dcf5}.rsmall.on{background:#cfe4fa;border-color:#9ec3ee;font-weight:650}
+.rselect{border:1px solid #c8c6c4;background:#fff;border-radius:3px;padding:4px 6px;font:inherit;font-size:12.5px}
+.rcolor{width:24px;height:24px;border:1px solid #c8c6c4;border-radius:3px;padding:0;background:#fff}
+.stylechip{border:1px solid #c8c6c4;background:#fff;border-radius:3px;padding:6px 10px;font-size:13px;white-space:nowrap}.stylechip:hover{border-color:var(--acc);background:#e8f0fb}
+/* Elementor panel */
+.left{width:300px}.layout{grid-template-columns:300px minmax(0,1fr);height:calc(100vh - 40px - 113px)}
+.layout.with-insp{grid-template-columns:300px minmax(0,1fr)}
+.elhead{background:var(--elhead);color:#fff;padding:11px 14px;display:flex;align-items:center;gap:9px}
+.elhead .logo{width:26px;height:26px;border-radius:6px;background:#92003b;display:grid;place-items:center;font-weight:800;font-size:15px}
+.elhead b{font-size:13px;display:block;line-height:1.25}.elhead span{font-size:11px;color:#c9ced6}
+.ptabs{background:#fff}.ptabs button.active{border-bottom-color:#92003b;color:#92003b}
+.catlabel{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6d7278;margin:16px 4px 8px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.widget{border:1px solid var(--line2);background:#fff;border-radius:4px;padding:13px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:550;color:#3c434a;text-align:center}
+.widget:hover{border-color:#92003b;color:#92003b;box-shadow:0 2px 8px rgba(16,24,40,.08)}
+.widget svg.ic{width:22px;height:22px}
+.insp{display:none!important}
+.left .insphead{padding:12px 14px 0}.left .ibody{padding:14px}
+.backrow{display:flex;align-items:center;gap:7px;width:100%;padding:9px 12px;background:#f3f4f6;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:#323130;text-align:left}
+.backrow:hover{background:#e8f0fb}
+/* Word canvas */
+.canvaswrap{background:var(--canvasbg);padding:0 24px 110px}
+.ruler{position:sticky;top:0;z-index:4;height:24px;max-width:820px;margin:0 auto;background:linear-gradient(90deg,#fff,#fff) center/100% 14px no-repeat;border-left:1px solid #c8c6c4;border-right:1px solid #c8c6c4;color:#8a8886;font-size:9px;display:flex;justify-content:space-between;align-items:center;padding:0 58px}
+.canvas{border-radius:0;box-shadow:0 2px 10px rgba(0,0,0,.18);margin-top:14px}
+body.hide-left .layout{grid-template-columns:minmax(0,1fr)}body.hide-left .left{display:none}
+@media(max-width:900px){
+ .top{height:40px}.ribbon{top:40px}.rbody{min-height:58px;padding:5px 6px}.rgroup{padding:2px 8px}.rbtn{min-width:46px}
+ .layout,.layout.with-insp{grid-template-columns:minmax(0,1fr);height:calc(100vh - 40px - 97px)}
+ .left{width:auto}.canvaswrap{padding:0 8px 120px}.ruler{padding:0 20px}
+ .doctitle{max-width:38vw}
+}
 /* toast + mobile bar */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#1c2129;color:#eef1f5;border-radius:8px;padding:11px 14px;display:flex;gap:16px;align-items:center;font-size:13.5px;box-shadow:0 10px 30px rgba(16,24,40,.3);transition:.25s;z-index:120;max-width:92vw}
 .toast.show{transform:translate(-50%,0)}.toast button{color:#7fd1dd;font-weight:700}
@@ -147,12 +195,14 @@ hr.sep{border:0;border-top:1px solid var(--line2);margin:14px 0}
  <button class="tbtn hide-m" id="presentBtn"></button>
  <button class="primary" id="shareBtn">Bagikan</button>
 </header>
+<div class="ribbon" id="ribbon"></div>
 <div class="layout" id="layout">
  <aside class="left" id="leftPanel">
+  <div class="elhead"><span class="logo">e</span><span><b>eModul Studio</b><span>Mengapa Kapal Besi Bisa Terapung?</span></span></div>
   <div class="ptabs"><button id="tabHalaman" class="active">Halaman</button><button id="tabElemen">Elemen</button></div>
   <div class="pbody" id="pbody"></div>
  </aside>
- <main class="canvaswrap" id="canvasWrap"><article class="canvas" id="canvas"></article></main>
+ <main class="canvaswrap" id="canvasWrap"><div class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div><article class="canvas" id="canvas"></article></main>
  <aside class="insp" id="insp"></aside>
 </div>
 <nav class="mobilebar">
@@ -218,7 +268,7 @@ let pages=[
  {id:'p5',bab:'C. Latihan',title:'Rangkuman',els:[
   {id:nid(),type:'judul',text:'Rangkuman',size:'sedang'},
   {id:nid(),type:'duakolom',left:'Benda terapung bila massa jenis rata-ratanya lebih kecil daripada massa jenis fluida.',right:'Kapal berongga sehingga massa jenis rata-ratanya kecil, meskipun bahannya besi.',width:'penuh'}]}];
-let cur=0, selId=null, tab='halaman', inspTab='isi', hist=[], future=[];
+let cur=0, selId=null, tab='halaman', inspTab='isi', hist=[], future=[], ribbonTab='beranda', zoom=100, contentWidth=820, elGap=6, pageBg='#ffffff';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const page=()=>pages[cur], selEl=()=>page().els.find(e=>e.id===selId);
 function snapshot(){hist.push(JSON.stringify({pages,cur}));if(hist.length>60)hist.shift();future=[];syncUndo()}
@@ -246,11 +296,12 @@ function renderLeft(){
   $('#addPage').onclick=()=>{snapshot();pages.splice(cur+1,0,{id:'p'+nid(),bab:page().bab,title:'Halaman baru',els:[{id:nid(),type:'judul',text:'Judul halaman',size:'sedang'},{id:nid(),type:'teks',text:'Tulis materi di sini…',size:'sedang',color:'#23282f',align:'kiri',width:'penuh'}]});cur++;selId=null;render();touch();toast('Halaman baru ditambahkan')};
  }else{
   let h='<input class="search" id="elSearch" placeholder="Cari elemen…">';
-  for(const k in TYPES)h+='<button class="elrow" data-add="'+k+'"><span class="icobox">'+TYPES[k].icon+'</span><span><span class="elname">'+TYPES[k].nama+'</span><div class="eldesc">'+TYPES[k].desc+'</div></span></button>';
-  h+='<p class="hint" style="font-size:12px;color:var(--faint);line-height:1.55;margin:14px 8px 0">Klik elemen untuk menyisipkannya di bawah elemen terpilih, atau di akhir halaman.</p>';
+  const cats=[['Dasar',['teks','judul','gambar','video']],['Media',['tabel','garis']],['Interaktif',['soal','lab','kotak']],['Tata Letak',['duakolom']]];
+  cats.forEach(([cat,keys])=>{h+='<div class="catlabel">'+cat+'</div><div class="wgrid">'+keys.map(k=>'<button class="widget" data-add="'+k+'" title="'+TYPES[k].desc+'">'+TYPES[k].icon+'<span>'+TYPES[k].nama+'</span></button>').join('')+'</div>'});
+  h+='<p class="hint" style="font-size:12px;color:var(--faint);line-height:1.55;margin:14px 4px 0">Klik elemen untuk menyisipkannya di bawah elemen terpilih, atau di akhir halaman.</p>';
   b.innerHTML=h;
   b.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>addElement(el.dataset.add));
-  $('#elSearch').oninput=e=>{const q=e.target.value.toLowerCase();b.querySelectorAll('.elrow').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};
+  $('#elSearch').oninput=e=>{const q=e.target.value.toLowerCase();b.querySelectorAll('.widget').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};
  }
 }
 function closeLeftMobile(){if(innerWidth<=900)$('#leftPanel').classList.remove('open')}
@@ -274,8 +325,8 @@ function shipSVG(){return '<svg viewBox="0 0 760 300" role="img" aria-label="Ilu
 function elHTML(e){
  const ed='contenteditable="true" spellcheck="false" data-edit="'+e.id+'"';
  switch(e.type){
-  case 'judul':return e.size==='besar'?'<h1 '+ed+'>'+esc(e.text)+'</h1>':'<div class="h2" '+ed+'>'+esc(e.text)+'</div>';
-  case 'teks':return '<p class="'+(e.size==='kecil'?'small':e.size==='besar'?'big':'')+(e.align==='tengah'?' center':'')+'" style="color:'+e.color+';'+(e.bold?'font-weight:700;':'')+(e.italic?'font-style:italic;':'')+'" '+ed+'>'+(e.hl?'<span class="hl">'+esc(e.text)+'</span>':esc(e.text))+'</p>';
+  case 'judul':{const st='font-family:'+(e.font||'inherit')+';'+(e.fontSize?'font-size:'+e.fontSize+'px;':'')+(e.bold?'font-weight:800;':'')+(e.italic?'font-style:italic;':'')+(e.underline?'text-decoration:underline;':'')+(e.color?'color:'+e.color+';':'')+(e.align?'text-align:'+e.align+';':'');return e.size==='besar'?'<h1 style="'+st+'" '+ed+'>'+esc(e.text)+'</h1>':'<div class="h2" style="'+st+'" '+ed+'>'+esc(e.text)+'</div>'}
+  case 'teks':{const st='color:'+e.color+';font-family:'+(e.font||'inherit')+';'+(e.fontSize?'font-size:'+e.fontSize+'px;':'')+(e.bold?'font-weight:700;':'')+(e.italic?'font-style:italic;':'')+(e.underline?'text-decoration:underline;':'')+(e.align?'text-align:'+e.align+';':'');const inner=e.hl?'<span class="hl">'+esc(e.text)+'</span>':esc(e.text);return e.list?'<ul style="'+st+'font-size:17px;line-height:1.72"><li '+ed+'>'+inner+'</li></ul>':'<p class="'+(e.size==='kecil'?'small':e.size==='besar'?'big':'')+'" style="'+st+'" '+ed+'>'+inner+'</p>'}
   case 'gambar':return '<figure><div class="imgbox">'+shipSVG()+'</div><figcaption '+ed+'>'+esc(e.caption)+'</figcaption></figure>';
   case 'video':return '<div class="vidbox"><div><div class="play"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></svg></div><div class="vt" '+ed+'>'+esc(e.title)+'</div><div class="vs">Video · '+esc(e.dur)+(e.autoplay?' · putar otomatis':'')+'</div></div></div>';
   case 'tabel':{let h='<table class="tbl-'+e.style+(e.align==='tengah'?' tbl-tengah':'')+'">';
@@ -372,9 +423,8 @@ function seg(name,opts,val){return '<div class="seg" data-seg="'+name+'">'+opts.
 function grp(label,inner){return '<div class="fgroup"><div class="flabel">'+label+'</div>'+inner+'</div>'}
 function tgl(name,label,on,note){return '<div class="toggle"><span>'+label+(note?'<div class="fnote" style="margin:2px 0 0">'+note+'</div>':'')+'</span><button class="tgl'+(on?' on':'')+'" data-tgl="'+name+'" aria-label="'+label+'"></button></div>'}
 function renderInsp(){
- const e=selEl(),box=$('#insp');
- $('#layout').classList.toggle('with-insp',!!e);
- if(!e){box.innerHTML='';return}
+ const e=selEl(),box=$('#pbody');
+ if(!e)return;
  let isi='',gaya='';
  const widthGrp=grp('Lebar elemen',seg('width',[['sempit','Sempit'],['sedang','Sedang'],['penuh','Sepenuh halaman']],e.width||'penuh'));
  if(e.type==='teks'){
@@ -414,7 +464,7 @@ function renderInsp(){
   isi=grp('Kolom kiri','<textarea class="txtin" rows="4" data-field="left">'+esc(e.left)+'</textarea>')+grp('Kolom kanan','<textarea class="txtin" rows="4" data-field="right">'+esc(e.right)+'</textarea>');
   gaya=widthGrp;
  }else{isi='<p class="fnote">Garis pemisah tidak punya isi. Atur lebarnya di tab Gaya.</p>';gaya=widthGrp}
- box.innerHTML='<div class="insphead"><div><div class="t">'+TYPES[e.type].nama+'</div><div class="s">Halaman '+(cur+1)+' · elemen '+(page().els.indexOf(e)+1)+' dari '+page().els.length+'</div></div><button class="xbtn" id="inspX" aria-label="Tutup panel">'+I.x+'</button></div>'
+ box.innerHTML='<button class="backrow" id="backEls">'+I.back+' Semua elemen</button><div class="insphead"><div><div class="t">'+TYPES[e.type].nama+'</div><div class="s">Halaman '+(cur+1)+' · elemen '+(page().els.indexOf(e)+1)+' dari '+page().els.length+'</div></div><button class="xbtn" id="inspX" aria-label="Tutup panel">'+I.x+'</button></div>'
   +'<div class="itabs"><button data-itab="isi" class="'+(inspTab==='isi'?'active':'')+'">Isi</button><button data-itab="gaya" class="'+(inspTab==='gaya'?'active':'')+'">Gaya</button></div>'
   +'<div class="ibody">'+(inspTab==='isi'?isi:gaya)
   +'<div class="fgroup" style="border-top:1px solid var(--line);padding-top:16px"><div class="flabel">Aksi elemen</div><div class="actrow">'
@@ -424,7 +474,7 @@ function renderInsp(){
   +'<button class="abtn" data-iact="turun">'+I.down+' Pindah ke bawah</button>'
   +'<button class="abtn danger" data-iact="hapus" style="grid-column:1/-1">'+I.trash+' Hapus elemen</button>'
   +'</div></div></div>';
- box.querySelector('#inspX').onclick=()=>{selId=null;render()};
+ box.querySelector('#inspX').onclick=()=>{selId=null;render()};box.querySelector('#backEls').onclick=()=>{selId=null;tab='elemen';render()};
  box.querySelectorAll('[data-itab]').forEach(b=>b.onclick=()=>{inspTab=b.dataset.itab;renderInsp()});
  box.querySelectorAll('[data-iact]').forEach(b=>b.onclick=()=>elAction(e.id,b.dataset.iact));
  box.querySelectorAll('[data-seg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -441,15 +491,68 @@ function renderInsp(){
   render();touch()});
  const ci=box.querySelector('#chgImg');if(ci)ci.onclick=()=>toast('Mockup: unggahan gambar aktif di studio sungguhan');
 }
-function render(){renderLeft();renderCanvas();renderInsp();syncUndo()}
+function render(){renderRibbon();renderLeft();renderCanvas();renderInsp();syncUndo();applyLayout()}
+
+/* ===== ribbon Word ===== */
+function applyLayout(){const c=$('#canvas');c.style.maxWidth=contentWidth+'px';c.style.background=pageBg;c.style.transform='scale('+(zoom/100)+')';c.style.transformOrigin='top center';document.querySelector('.ruler').style.maxWidth=contentWidth+'px';document.querySelectorAll('.element').forEach(el=>el.style.marginTop=elGap+'px')}
+function textTarget(){const e=selEl();return e&&(e.type==='teks'||e.type==='judul')?e:null}
+function fmt(prop,val){const e=textTarget();if(!e){toast('Pilih teks atau judul di canvas dulu');return}snapshot();e[prop]=val;render();touch()}
+function fmtToggle(prop){const e=textTarget();if(!e){toast('Pilih teks atau judul di canvas dulu');return}snapshot();e[prop]=!e[prop];render();touch()}
+function renderRibbon(){
+ const e=textTarget();
+ const tabs=[['beranda','Beranda'],['sisipkan','Sisipkan'],['tataletak','Tata Letak Halaman'],['tampilan','Tampilan']];
+ let h='<div class="rtabs">'+tabs.map(t=>'<button data-rtab="'+t[0]+'" class="'+(ribbonTab===t[0]?'active':'')+'">'+t[1]+'</button>').join('')+'</div><div class="rbody">';
+ if(ribbonTab==='beranda'){
+  h+='<div class="rgroup"><div class="rrow"><select class="rselect" id="rFont" aria-label="Jenis huruf"><option '+(e&&e.font==='Calibri'?'selected':'')+'>Calibri</option><option '+(e&&e.font==='Georgia'?'selected':'')+'>Georgia</option><option '+(e&&e.font==='Arial'?'selected':'')+'>Arial</option></select>'
+   +'<select class="rselect" id="rSize" aria-label="Ukuran huruf">'+[12,14,16,17,18,20,24,28,34].map(n=>'<option '+(((e&&e.fontSize===n)||(!e&&n===17))?'selected':'')+'>'+n+'</option>').join('')+'</select></div>'
+   +'<div class="rrow"><button class="rsmall'+(e&&e.bold?' on':'')+'" data-fmt="bold" title="Tebal"><b>B</b></button><button class="rsmall'+(e&&e.italic?' on':'')+'" data-fmt="italic" title="Miring"><i>I</i></button><button class="rsmall'+(e&&e.underline?' on':'')+'" data-fmt="underline" title="Garis bawah"><u>U</u></button>'
+   +'<input type="color" class="rcolor" id="rColor" value="'+(e&&e.color?e.color:'#23282f')+'" title="Warna huruf"></div><div class="rlabel">Font</div></div>';
+  h+='<div class="rgroup"><div class="rrow">'+[['kiri','Rata kiri'],['tengah','Rata tengah'],['kanan','Rata kanan'],['penuh','Rata penuh']].map(a=>'<button class="rsmall'+(e&&e.align===a[0]?' on':'')+'" data-align="'+a[0]+'" title="'+a[1]+'">'+I.text+'</button>').join('')+'</div>'
+   +'<div class="rrow"><button class="rsmall'+(e&&e.list?' on':'')+'" id="rList">• Daftar</button></div><div class="rlabel">Paragraf</div></div>';
+  h+='<div class="rgroup"><div class="rrow"><button class="stylechip" data-style="judul" style="font-size:17px;font-weight:700;color:var(--word)">Judul</button><button class="stylechip" data-style="subjudul" style="font-weight:650">Subjudul</button><button class="stylechip" data-style="normal">Normal</button><button class="stylechip" data-style="kutipan" style="font-style:italic">Kutipan</button></div><div class="rlabel">Gaya</div></div>';
+ }else if(ribbonTab==='sisipkan'){
+  const items=[['tabel','Tabel'],['gambar','Gambar'],['video','Video'],['soal','Soal'],['lab','Lab Virtual'],['kotak','Kotak Penting'],['garis','Garis']];
+  h+='<div class="rgroup"><div class="rrow">'+items.map(i=>'<button class="rbtn" data-radd="'+i[0]+'">'+TYPES[i[0]].icon+'<span>'+i[1]+'</span></button>').join('')+'</div><div class="rlabel">Elemen</div></div>';
+  h+='<div class="rgroup"><div class="rrow"><button class="rbtn" id="rNewPage">'+I.plus+'<span>Halaman Baru</span></button></div><div class="rlabel">Halaman</div></div>';
+ }else if(ribbonTab==='tataletak'){
+  h+='<div class="rgroup"><div class="rrow">'+[[680,'Sempit'],[820,'Standar'],[980,'Lebar']].map(w=>'<button class="rsmall'+(contentWidth===w[0]?' on':'')+'" data-cw="'+w[0]+'">'+w[1]+'</button>').join('')+'</div><div class="rlabel">Lebar isi</div></div>';
+  h+='<div class="rgroup"><div class="rrow">'+[[2,'Rapat'],[6,'Standar'],[14,'Longgar']].map(g=>'<button class="rsmall'+(elGap===g[0]?' on':'')+'" data-gap="'+g[0]+'">'+g[1]+'</button>').join('')+'</div><div class="rlabel">Jarak antar elemen</div></div>';
+  h+='<div class="rgroup"><div class="rrow">'+[['#ffffff','Putih'],['#fdf8ec','Krem'],['#f3f4f6','Abu']].map(b=>'<button class="rsmall'+(pageBg===b[0]?' on':'')+'" data-bg="'+b[0]+'">'+b[1]+'</button>').join('')+'</div><div class="rlabel">Latar halaman</div></div>';
+ }else{
+  h+='<div class="rgroup"><div class="rrow"><button class="rbtn" id="rPreview">'+I.eye+'<span>Lihat sebagai Siswa</span></button><button class="rbtn" id="rPresent">'+I.play+'<span>Presentasi</span></button></div><div class="rlabel">Pratinjau</div></div>';
+  h+='<div class="rgroup"><div class="rrow"><button class="rsmall" id="rPanel">'+(document.body.classList.contains('hide-left')?'Tampilkan':'Sembunyikan')+' panel</button></div><div class="rlabel">Panel Halaman/Elemen</div></div>';
+  h+='<div class="rgroup"><div class="rrow">'+[80,100,120].map(z=>'<button class="rsmall'+(zoom===z?' on':'')+'" data-zoom="'+z+'">'+z+'%</button>').join('')+'</div><div class="rlabel">Zoom canvas</div></div>';
+ }
+ h+='</div>';$('#ribbon').innerHTML=h;
+ $('#ribbon').querySelectorAll('[data-rtab]').forEach(b=>b.onclick=()=>{ribbonTab=b.dataset.rtab;renderRibbon();applyLayout()});
+ const rf=$('#rFont');if(rf)rf.onchange=()=>fmt('font',rf.value);
+ const rs=$('#rSize');if(rs)rs.onchange=()=>fmt('fontSize',+rs.value);
+ const rc=$('#rColor');if(rc)rc.onchange=()=>fmt('color',rc.value);
+ $('#ribbon').querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>fmtToggle(b.dataset.fmt));
+ $('#ribbon').querySelectorAll('[data-align]').forEach(b=>b.onclick=()=>fmt('align',b.dataset.align==='penuh'?'justify':b.dataset.align));
+ const rl=$('#rList');if(rl)rl.onclick=()=>fmtToggle('list');
+ $('#ribbon').querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{const e=textTarget();if(!e){toast('Pilih teks atau judul di canvas dulu');return}snapshot();const st=b.dataset.style;
+   if(st==='judul'){e.fontSize=28;e.bold=true;e.italic=false}else if(st==='subjudul'){e.fontSize=20;e.bold=true;e.italic=false}
+   else if(st==='kutipan'){e.fontSize=18;e.italic=true;e.bold=false;e.color='#44546a'}else{e.fontSize=17;e.bold=false;e.italic=false;e.color='#23282f'}
+   render();touch()});
+ $('#ribbon').querySelectorAll('[data-radd]').forEach(b=>b.onclick=()=>addElement(b.dataset.radd));
+ const np=$('#rNewPage');if(np)np.onclick=()=>{tab='halaman';selId=null;render();$('#addPage').click()};
+ $('#ribbon').querySelectorAll('[data-cw]').forEach(b=>b.onclick=()=>{contentWidth=+b.dataset.cw;renderRibbon();applyLayout();touch()});
+ $('#ribbon').querySelectorAll('[data-gap]').forEach(b=>b.onclick=()=>{elGap=+b.dataset.gap;renderRibbon();applyLayout();touch()});
+ $('#ribbon').querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{pageBg=b.dataset.bg;renderRibbon();applyLayout();touch()});
+ $('#ribbon').querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{zoom=+b.dataset.zoom;renderRibbon();applyLayout()});
+ const rp=$('#rPanel');if(rp)rp.onclick=()=>{document.body.classList.toggle('hide-left');renderRibbon();applyLayout()};
+ const pv=$('#rPreview');if(pv)pv.onclick=()=>toast('Mockup: pratinjau tampilan siswa');
+ const pr=$('#rPresent');if(pr)pr.onclick=()=>toast('Mockup: presentasi layar penuh di kelas');
+}
 /* ===== init ===== */
 $('#backBtn').innerHTML=I.back+' Modul Saya';
 $('#undoBtn').innerHTML=I.undo;$('#redoBtn').innerHTML=I.redo;
 $('#previewBtn').innerHTML=I.eye+' Lihat sebagai Siswa';
 $('#presentBtn').innerHTML=I.play+' Presentasi';
 $('#mHalaman').innerHTML=I.menu+' Halaman';$('#mElemen').innerHTML=I.plus+' Elemen';
-$('#tabHalaman').onclick=()=>{tab='halaman';renderLeft()};
-$('#tabElemen').onclick=()=>{tab='elemen';renderLeft()};
+$('#tabHalaman').onclick=()=>{tab='halaman';selId=null;render()};
+$('#tabElemen').onclick=()=>{tab='elemen';selId=null;render()};
 $('#mHalaman').onclick=()=>{tab='halaman';renderLeft();$('#leftPanel').classList.toggle('open')};
 $('#mElemen').onclick=()=>{tab='elemen';renderLeft();$('#leftPanel').classList.toggle('open')};
 $('#undoBtn').onclick=()=>{if(!hist.length)return;future.push(JSON.stringify({pages,cur}));restore(hist.pop());touch()};
